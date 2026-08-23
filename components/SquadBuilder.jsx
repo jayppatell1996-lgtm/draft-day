@@ -277,216 +277,68 @@ export default function SquadBuilder() {
     }
   }
 
-  if (loading) {
-    return (
-      <div className="flex min-h-[40vh] items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-accent-500" />
-      </div>
-    );
+  useEffect(() => {
+    if (!selectedSlotId) return undefined;
+    const isMobile = window.matchMedia('(max-width: 1023px)').matches;
+    if (!isMobile) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [selectedSlotId]);
+
+  function handleSlotSelect(slotId) {
+    setSelectedSlotId(slotId);
+    setActionError('');
   }
 
-  if (error && !squadData) {
-    return (
-      <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
-        {error}
-      </div>
-    );
+  function closeMobilePicker() {
+    setSelectedSlotId(null);
   }
 
-  const { squad, requiredCount, transferWindow } = squadData;
-  const budgetRemaining = Number((squad.salaryCap - draftSpent).toFixed(2));
-
-  const windowLabel = (() => {
-    if (!transferWindow) return 'Loading…';
-    if (transferWindow.mode === 'initial_build') return 'Initial squad build — save when all 16 picked';
-    if (!transferWindow.windowOpen) return 'Transfer window closed';
-    if (transferWindow.mode === 'playoffs') {
-      return `${transferWindow.tradesRemainingThisRound ?? 0} playoff trades left (0 free)`;
-    }
-    return `${transferWindow.freeTradesAvailable ?? 0} free trades available`;
-  })();
-
-  return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      {error && (
-        <div className="mb-4 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
-          {error}
+  function renderPlayerPool({ listClassName = 'max-h-[50vh] sm:max-h-[60vh]' } = {}) {
+    return (
+      <>
+        <div className="mb-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+          <input
+            type="search"
+            placeholder="Search players…"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="input-dark col-span-2 sm:max-w-xs sm:flex-1"
+          />
+          <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)} className="input-dark w-full sm:w-auto">
+            <option value="">All roles</option>
+            <option value="WK">WK</option>
+            <option value="BAT">BAT</option>
+            <option value="BOWL">BOWL</option>
+            <option value="AR">AR</option>
+          </select>
+          <select
+            value={franchiseFilter}
+            onChange={(e) => setFranchiseFilter(e.target.value)}
+            className="input-dark w-full sm:w-auto"
+          >
+            <option value="">All teams</option>
+            {franchises.map((f) => (
+              <option key={f.id} value={f.id}>{f.name}</option>
+            ))}
+          </select>
+          <select value={poolSort} onChange={(e) => setPoolSort(e.target.value)} className="input-dark col-span-2 w-full sm:col-span-1 sm:w-auto">
+            <option value="price_desc">Price ↓</option>
+            <option value="price_asc">Price ↑</option>
+            <option value="points_desc">Points ↓</option>
+            <option value="form_desc">Form ↓</option>
+            <option value="name">Name</option>
+          </select>
         </div>
-      )}
 
-      {isDirty && (
-        <div className="surface-card mb-4 flex flex-wrap items-center justify-between gap-3 border border-accent-500/30 p-4">
-          <p className="text-sm text-zinc-300">Unsaved squad changes</p>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" disabled={saving} onClick={handleDiscard} className="btn-ghost text-sm">
-              Discard
-            </button>
-            <button type="button" disabled={saving} onClick={handleSave} className="btn-primary text-sm">
-              {saving ? 'Saving…' : 'Save squad'}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {saveMessage && (
-        <div className="mb-4 rounded-lg border border-accent-500/30 bg-accent-500/10 px-4 py-3 text-sm text-accent-200">
-          {saveMessage}
-        </div>
-      )}
-
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="surface-card p-4">
-          <p className="text-xs uppercase tracking-wide text-zinc-500">Budget</p>
-          <p className="mt-1 text-2xl font-semibold text-white">
-            {draftSpent.toFixed(1)} / {squad.salaryCap}
-          </p>
-          <p className={`mt-1 text-sm ${budgetRemaining < 0 ? 'text-red-400' : 'text-accent-400'}`}>
-            {budgetRemaining.toFixed(1)} remaining
-          </p>
-        </div>
-        <div className="surface-card p-4">
-          <p className="text-xs uppercase tracking-wide text-zinc-500">Squad</p>
-          <p className="mt-1 text-2xl font-semibold text-white">
-            {draftFilled} / {requiredCount}
-          </p>
-          <p className="mt-1 text-sm text-zinc-400">12 playing + 4 bench</p>
-        </div>
-        <div className="surface-card p-4">
-          <p className="text-xs uppercase tracking-wide text-zinc-500">Transfers</p>
-          <p className="mt-1 text-sm font-medium text-zinc-100">{windowLabel}</p>
-        </div>
-        <div className="surface-card p-4">
-          <p className="text-xs uppercase tracking-wide text-zinc-500">Selection</p>
-          <p className="mt-1 text-sm text-zinc-300">
-            {selectedSlot ? `Pick for ${slotLabel(selectedSlot)}` : 'Click a slot, then pick from pool'}
-          </p>
-        </div>
-      </div>
-
-      {actionError && (
-        <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
-          {actionError}
-        </div>
-      )}
-
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-        <section className="surface-card p-4">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-zinc-400">Your squad</h2>
-          <div className="space-y-2">
-            {draftSlots.map((slot) => {
-              const isSelected = selectedSlotId === slot.id;
-              const isCaptain = draftCaptainId === slot.player_id;
-              const isVice = draftViceId === slot.player_id;
-              return (
-                <div
-                  key={slot.id}
-                  className={`rounded-lg border p-3 transition-colors ${
-                    isSelected
-                      ? 'border-accent-500/50 bg-accent-500/10'
-                      : 'border-white/10 bg-surface-950 hover:border-white/20'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedSlotId(slot.id)}
-                    className="flex w-full items-center gap-3 text-left"
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-surface-900 text-xs font-semibold text-zinc-400">
-                      {slot.slot_type}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs text-zinc-500">{slotLabel(slot)}</p>
-                      {slot.player ? (
-                        <>
-                          <p className="truncate font-medium text-zinc-100">{slot.player.full_name}</p>
-                          <p className="text-xs text-zinc-400">
-                            {slot.player.role} · {slot.player.price} cr
-                            {isCaptain && ' · C'}
-                            {isVice && ' · VC'}
-                          </p>
-                        </>
-                      ) : (
-                        <p className="text-sm text-zinc-500">Empty slot</p>
-                      )}
-                    </div>
-                  </button>
-                  {slot.player && (
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        disabled={saving}
-                        onClick={() => handleDraftCaptain(slot.player_id, 'captain')}
-                        className="btn-ghost text-xs"
-                      >
-                        Captain
-                      </button>
-                      <button
-                        type="button"
-                        disabled={saving}
-                        onClick={() => handleDraftCaptain(slot.player_id, 'vice')}
-                        className="btn-ghost text-xs"
-                      >
-                        Vice
-                      </button>
-                      <button
-                        type="button"
-                        disabled={saving}
-                        onClick={() => handleDraftClear(slot.id)}
-                        className="btn-ghost text-xs text-red-300"
-                      >
-                        Remove
-                      </button>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        <section className="surface-card p-4">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-400">Player pool</h2>
-            <Link href="/free-agents" className="text-xs text-accent-400 hover:underline">
-              Full pool →
-            </Link>
-          </div>
-          <div className="mb-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-            <input
-              type="search"
-              placeholder="Search players…"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="input-dark col-span-2 sm:max-w-xs sm:flex-1"
-            />
-            <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)} className="input-dark w-full sm:w-auto">
-              <option value="">All roles</option>
-              <option value="WK">WK</option>
-              <option value="BAT">BAT</option>
-              <option value="BOWL">BOWL</option>
-              <option value="AR">AR</option>
-            </select>
-            <select
-              value={franchiseFilter}
-              onChange={(e) => setFranchiseFilter(e.target.value)}
-              className="input-dark w-full sm:w-auto"
-            >
-              <option value="">All teams</option>
-              {franchises.map((f) => (
-                <option key={f.id} value={f.id}>{f.name}</option>
-              ))}
-            </select>
-            <select value={poolSort} onChange={(e) => setPoolSort(e.target.value)} className="input-dark col-span-2 w-full sm:col-span-1 sm:w-auto">
-              <option value="price_desc">Price ↓</option>
-              <option value="price_asc">Price ↑</option>
-              <option value="points_desc">Points ↓</option>
-              <option value="form_desc">Form ↓</option>
-              <option value="name">Name</option>
-            </select>
-          </div>
-
-          <div className="max-h-[50vh] space-y-2 overflow-y-auto overscroll-contain pr-1 sm:max-h-[60vh]">
-            {players.map((player) => {
+        <div className={`space-y-2 overflow-y-auto overscroll-contain pr-1 ${listClassName}`}>
+          {players.length === 0 ? (
+            <p className="py-6 text-center text-sm text-zinc-500">No players match your filters.</p>
+          ) : (
+            players.map((player) => {
               const owned = ownedIds.has(player.id);
               const locked = player.locked;
               const overBudget =
@@ -558,10 +410,224 @@ export default function SquadBuilder() {
                   {content}
                 </div>
               );
+            })
+          )}
+        </div>
+      </>
+    );
+  }
+
+  if (loading) {
+    return (
+      <div className="flex min-h-[40vh] items-center justify-center">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-accent-500" />
+      </div>
+    );
+  }
+
+  if (error && !squadData) {
+    return (
+      <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+        {error}
+      </div>
+    );
+  }
+
+  const { squad, requiredCount, transferWindow } = squadData;
+  const budgetRemaining = Number((squad.salaryCap - draftSpent).toFixed(2));
+
+  const windowLabel = (() => {
+    if (!transferWindow) return 'Loading…';
+    if (transferWindow.mode === 'initial_build') return 'Initial squad build — save when all 16 picked';
+    if (!transferWindow.windowOpen) return 'Transfer window closed';
+    if (transferWindow.mode === 'playoffs') {
+      return `${transferWindow.tradesRemainingThisRound ?? 0} playoff trades left (0 free)`;
+    }
+    return `${transferWindow.freeTradesAvailable ?? 0} free trades available`;
+  })();
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      {error && (
+        <div className="mb-4 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+          {error}
+        </div>
+      )}
+
+      {isDirty && (
+        <div className="surface-card mb-4 flex flex-wrap items-center justify-between gap-3 border border-accent-500/30 p-4">
+          <p className="text-sm text-zinc-300">Unsaved squad changes</p>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" disabled={saving} onClick={handleDiscard} className="btn-ghost text-sm">
+              Discard
+            </button>
+            <button type="button" disabled={saving} onClick={handleSave} className="btn-primary text-sm">
+              {saving ? 'Saving…' : 'Save squad'}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {saveMessage && (
+        <div className="mb-4 rounded-lg border border-accent-500/30 bg-accent-500/10 px-4 py-3 text-sm text-accent-200">
+          {saveMessage}
+        </div>
+      )}
+
+      <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="surface-card p-4">
+          <p className="text-xs uppercase tracking-wide text-zinc-500">Budget</p>
+          <p className="mt-1 text-2xl font-semibold text-white">
+            {draftSpent.toFixed(1)} / {squad.salaryCap}
+          </p>
+          <p className={`mt-1 text-sm ${budgetRemaining < 0 ? 'text-red-400' : 'text-accent-400'}`}>
+            {budgetRemaining.toFixed(1)} remaining
+          </p>
+        </div>
+        <div className="surface-card p-4">
+          <p className="text-xs uppercase tracking-wide text-zinc-500">Squad</p>
+          <p className="mt-1 text-2xl font-semibold text-white">
+            {draftFilled} / {requiredCount}
+          </p>
+          <p className="mt-1 text-sm text-zinc-400">12 playing + 4 bench</p>
+        </div>
+        <div className="surface-card p-4">
+          <p className="text-xs uppercase tracking-wide text-zinc-500">Transfers</p>
+          <p className="mt-1 text-sm font-medium text-zinc-100">{windowLabel}</p>
+        </div>
+        <div className="surface-card p-4">
+          <p className="text-xs uppercase tracking-wide text-zinc-500">Selection</p>
+          <p className="mt-1 text-sm text-zinc-300">
+            {selectedSlot ? `Pick for ${slotLabel(selectedSlot)}` : 'Click a slot, then pick from pool'}
+          </p>
+        </div>
+      </div>
+
+      {actionError && (
+        <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+          {actionError}
+        </div>
+      )}
+
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <section className="surface-card p-4">
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-zinc-400">Your squad</h2>
+          <div className="space-y-2">
+            {draftSlots.map((slot) => {
+              const isSelected = selectedSlotId === slot.id;
+              const isCaptain = draftCaptainId === slot.player_id;
+              const isVice = draftViceId === slot.player_id;
+              return (
+                <div
+                  key={slot.id}
+                  className={`rounded-lg border p-3 transition-colors ${
+                    isSelected
+                      ? 'border-accent-500/50 bg-accent-500/10'
+                      : 'border-white/10 bg-surface-950 hover:border-white/20'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => handleSlotSelect(slot.id)}
+                    className="flex w-full items-center gap-3 text-left"
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-surface-900 text-xs font-semibold text-zinc-400">
+                      {slot.slot_type}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs text-zinc-500">{slotLabel(slot)}</p>
+                      {slot.player ? (
+                        <>
+                          <p className="truncate font-medium text-zinc-100">{slot.player.full_name}</p>
+                          <p className="text-xs text-zinc-400">
+                            {slot.player.role} · {slot.player.price} cr
+                            {isCaptain && ' · C'}
+                            {isVice && ' · VC'}
+                          </p>
+                        </>
+                      ) : (
+                        <p className="text-sm text-zinc-500">Empty slot</p>
+                      )}
+                    </div>
+                  </button>
+                  {slot.player && (
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        disabled={saving}
+                        onClick={() => handleDraftCaptain(slot.player_id, 'captain')}
+                        className="btn-ghost text-xs"
+                      >
+                        Captain
+                      </button>
+                      <button
+                        type="button"
+                        disabled={saving}
+                        onClick={() => handleDraftCaptain(slot.player_id, 'vice')}
+                        className="btn-ghost text-xs"
+                      >
+                        Vice
+                      </button>
+                      <button
+                        type="button"
+                        disabled={saving}
+                        onClick={() => handleDraftClear(slot.id)}
+                        className="btn-ghost text-xs text-red-300"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
             })}
           </div>
         </section>
+
+        <section className="surface-card hidden p-4 lg:block">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-400">Player pool</h2>
+            <Link href="/free-agents" className="text-xs text-accent-400 hover:underline">
+              Full pool →
+            </Link>
+          </div>
+          {renderPlayerPool()}
+        </section>
       </div>
+
+      {selectedSlotId && selectedSlot && (
+        <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Pick a player">
+          <button
+            type="button"
+            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            onClick={closeMobilePicker}
+            aria-label="Close player picker"
+          />
+          <div className="absolute bottom-0 left-0 right-0 flex max-h-[88vh] flex-col rounded-t-2xl border-t border-white/10 bg-surface-900 pb-[env(safe-area-inset-bottom)] shadow-2xl">
+            <div className="flex shrink-0 items-start justify-between gap-3 border-b border-white/10 px-4 py-3">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold uppercase tracking-wide text-accent-400">Pick player</p>
+                <p className="mt-0.5 truncate text-base font-semibold text-white">{slotLabel(selectedSlot)}</p>
+                <p className="text-xs text-zinc-400">
+                  {budgetRemaining.toFixed(1)} cr left · tap a player below
+                </p>
+              </div>
+              <button type="button" onClick={closeMobilePicker} className="btn-ghost shrink-0 px-2 text-sm">
+                Close
+              </button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">
+              {renderPlayerPool({ listClassName: 'max-h-none' })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {!selectedSlotId && (
+        <p className="mt-4 text-center text-sm text-zinc-500 lg:hidden">
+          Tap a squad slot above to open the player picker.
+        </p>
+      )}
     </div>
   );
 }
