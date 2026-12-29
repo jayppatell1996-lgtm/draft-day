@@ -9,6 +9,7 @@ Postgres via Supabase. Migrations live in `supabase/migrations/` and are applied
 | `node --env-file=.env.local scripts/migrate-auth.js` | `20250814_nextauth_users_teams.sql` | Auth: `fantasy_teams`, `league_users` |
 | `node --env-file=.env.local scripts/migrate-cache.js` | `20250419_create_cache_tables.sql` | Sportmonks cache tables |
 | `node --env-file=.env.local scripts/migrate-league-schema.js` | `20250815_league_core_schema.sql` | **Phase 3** league engine tables |
+| `npm run migrate-team-participation` | `20250823_team_participation.sql` | `fantasy_teams.participating`: which teams join the H2H season |
 
 ## Entity overview
 

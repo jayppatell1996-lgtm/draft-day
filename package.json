@@ -15,7 +15,8 @@
     "migrate-scoring": "node --env-file=.env.local scripts/migrate-scoring.js",
     "migrate-scoring-config": "node --env-file=.env.local scripts/migrate-scoring-config.js",
     "migrate-playoffs": "node --env-file=.env.local scripts/migrate-playoffs.js",
-    "migrate-trade-rules": "node --env-file=.env.local scripts/migrate-trade-rules.js"
+    "migrate-trade-rules": "node --env-file=.env.local scripts/migrate-trade-rules.js",
+    "migrate-team-participation": "node --env-file=.env.local scripts/migrate-team-participation.js"
   },
   "dependencies": {
     "@chakra-ui/react": "^3.16.0",
