@@ -54,6 +54,7 @@ export default function AdminAudit({ disabled, onMessage, onError, initialAudit 
           <thead className="text-xs uppercase text-zinc-500">
             <tr>
               <th className="px-3 py-2">Team</th>
+              <th className="px-3 py-2 text-center">H2H</th>
               <th className="px-3 py-2 text-center">Squad</th>
               <th className="px-3 py-2 text-center">Budget left</th>
               <th className="px-3 py-2 text-center">Banked</th>
@@ -64,6 +65,9 @@ export default function AdminAudit({ disabled, onMessage, onError, initialAudit 
             {teams.map((team) => (
               <tr key={team.id} className="border-t border-white/5">
                 <td className="px-3 py-2 text-zinc-200">{team.name}</td>
+                <td className="px-3 py-2 text-center text-zinc-400">
+                  {team.participating === false ? 'No' : 'Yes'}
+                </td>
                 <td className="px-3 py-2 text-center text-zinc-400">{team.squadPlayers}/16</td>
                 <td className="px-3 py-2 text-center text-zinc-400">
                   {team.budgetRemaining != null ? team.budgetRemaining.toFixed(1) : '—'}

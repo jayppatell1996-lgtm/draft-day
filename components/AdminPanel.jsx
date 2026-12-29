@@ -6,6 +6,7 @@ import AdminScoringConfig from './AdminScoringConfig';
 import AdminLeagueSettings from './AdminLeagueSettings';
 import AdminTradeRules from './AdminTradeRules';
 import AdminSquadStructure from './AdminSquadStructure';
+import AdminLeagueMembers from './AdminLeagueMembers';
 import AdminPlayers from './AdminPlayers';
 import AdminLockTimes from './AdminLockTimes';
 import AdminAudit from './AdminAudit';
@@ -250,7 +251,10 @@ export default function AdminPanel() {
           </dl>
           {teams?.length > 0 && (
             <p className="mt-4 text-xs text-zinc-500">
-              Teams: {teams.map((t) => t.name).join(', ')}
+              Teams:{' '}
+              {teams
+                .map((t) => `${t.name}${t.participating === false ? ' (excluded)' : ''}`)
+                .join(', ')}
             </p>
           )}
           {league.schedulePlan && !league.hasSchedule && (
@@ -262,6 +266,12 @@ export default function AdminPanel() {
         </div>
       )}
 
+      <AdminLeagueMembers
+        disabled={Boolean(busy)}
+        onMessage={setMessage}
+        onError={setError}
+        initialData={bootstrap?.members}
+      />
       <AdminLeagueSettings
         disabled={Boolean(busy)}
         onMessage={setMessage}

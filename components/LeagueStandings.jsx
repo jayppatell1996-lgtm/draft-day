@@ -110,7 +110,10 @@ export default function LeagueStandings() {
               <p className="text-sm text-zinc-400">{league.seasonLabel}</p>
               <p className="text-lg font-semibold text-white">{league.name}</p>
               <p className="mt-1 text-sm text-zinc-500">
-                {league.teamCount} team{league.teamCount === 1 ? '' : 's'} registered
+                {league.registeredTeamCount ?? league.teamCount} registered
+                {league.registeredTeamCount != null && league.registeredTeamCount !== league.teamCount
+                  ? ` · ${league.teamCount} in H2H season`
+                  : ''}
                 {league.hasSchedule
                   ? ' · Schedule live'
                   : league.schedulePlan
@@ -173,7 +176,11 @@ export default function LeagueStandings() {
       {!league?.hasSchedule ? (
         <div className="surface-card p-6 text-sm text-zinc-400">
           {league?.teamCount < league?.minTeams
-            ? `Need at least ${league.minTeams} teams before the admin can generate the round-robin schedule.`
+            ? `Need at least ${league.minTeams} teams selected for H2H in Admin → League members before generating the schedule.${
+                league.registeredTeamCount > league.teamCount
+                  ? ` (${league.registeredTeamCount} registered, ${league.teamCount} selected.)`
+                  : ''
+              }`
             : league?.teamCount > league?.maxTeamsSupported
               ? `Too many teams (${league.teamCount}). H2H supports ${league.minTeams}–${league.maxTeamsSupported} teams.`
               : league?.schedulePlan
