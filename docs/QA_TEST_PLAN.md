@@ -61,7 +61,7 @@ Draft Day is a private fantasy cricket league. You pick a 16-player squad under 
 
 **Do this**
 
-1. Open Squad builder and click an empty slot.
+1. Sign back in, open Squad builder and click an empty slot.
 2. Search for a player by name.
 3. Filter by role, then by team, then change the sort order.
 4. Clear the search and filters.
