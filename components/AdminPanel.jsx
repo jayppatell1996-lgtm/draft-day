@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
+import { HOME_PATH } from '../lib/constants';
 import AdminScoringConfig from './AdminScoringConfig';
 import AdminLeagueSettings from './AdminLeagueSettings';
 import AdminTradeRules from './AdminTradeRules';
@@ -43,7 +44,7 @@ export default function AdminPanel() {
   useEffect(() => {
     if (status === 'loading') return;
     if (!session?.user?.isAdmin) {
-      router.replace('/matches');
+      router.replace(HOME_PATH);
     }
   }, [session, status, router]);
 

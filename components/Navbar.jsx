@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import { useState, useEffect } from 'react';
 import { signOut, useSession } from 'next-auth/react';
 import { APP_NAME } from '../lib/branding';
+import { HOME_PATH } from '../lib/constants';
 
 const NAV_ITEMS = [
   { href: '/my-team', label: 'My Team' },
@@ -13,8 +14,6 @@ const NAV_ITEMS = [
   { href: '/standings', label: 'Standings' },
   { href: '/playoffs', label: 'Playoffs' },
   { href: '/matchups', label: 'Matchups' },
-  { href: '/matches', label: 'Matches' },
-  { href: '/leaderboard', label: 'Leaderboard' },
   { href: '/rules', label: 'Rules' },
 ];
 
@@ -66,7 +65,7 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-50 border-b border-white/10 bg-surface-950/90 backdrop-blur-md">
         <nav className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <Link href={isLoginPage ? '/login' : '/matches'} className="flex items-center gap-3">
+          <Link href={isLoginPage ? '/login' : HOME_PATH} className="flex items-center gap-3">
             <div className="relative h-8 w-8 overflow-hidden rounded-lg ring-1 ring-white/10">
               <Image src="/images/logo.png" alt={APP_NAME} fill className="object-contain p-0.5" />
             </div>

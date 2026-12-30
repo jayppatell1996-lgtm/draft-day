@@ -18,7 +18,7 @@
 
 ## Base app (upstream)
 
-This project extends a Fantasy Cricket web app built with Next.js, Tailwind CSS, and Supabase. See upstream README below for original OAuth/leaderboard features.
+This project extends a Fantasy Cricket web app built with Next.js, Tailwind CSS, and Supabase. The original daily-pick game has been removed.
 
 ![app](./public/images/fantasy-cricket.png)
 
@@ -26,5 +26,5 @@ This project extends a Fantasy Cricket web app built with Next.js, Tailwind CSS,
 
 - **Next.js** (React framework for SSR and SSG)
 - **Tailwind CSS** (Utility-first CSS framework)
-- **Supabase** (Backend-as-a-Service: authentication, database)
+- **Supabase** (hosted Postgres database)
 - **AOS** (Animate On Scroll library for UI animations)

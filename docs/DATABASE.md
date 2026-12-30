@@ -53,9 +53,9 @@ leagues
 
 | Table | Purpose |
 |-------|---------|
-| `fixture_cache` | Cached Sportmonks fixture JSON |
-| `squad_cache` | Cached Sportmonks squad JSON |
-| `player_selections` | Legacy per-match picker (replaced in Phase 4+) |
+| `fixture_cache` | Unused since the daily-pick game was removed |
+| `squad_cache` | Unused since the daily-pick game was removed |
+| `player_selections` | Unused; legacy per-match picker |
 
 ## Default league
 

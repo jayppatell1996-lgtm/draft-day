@@ -91,7 +91,7 @@ Suggested order: **Section 3 → 4 → 5 → 6 → 7**, then admin sections **8�
 | 1 | Open `/login` | Sign-in / sign-up form loads |
 | 2 | Switch to **Sign up** | Team name, email, password fields appear |
 | 3 | Enter team name (2–30 chars), valid email, password 8+ chars | No validation error |
-| 4 | Submit | Account created; redirected to `/matches` (or home) |
+| 4 | Submit | Account created; redirected to `/my-team` |
 | 5 | Check navbar | Shows your **team name** |
 
 **Pass / Fail / Notes:** _______________
@@ -278,7 +278,7 @@ Default rules: **120 credits · 16 players · 1 WK · 5 BAT · 5 BOWL · 1 FLEX 
 
 | Step | Action | Expected result |
 |------|--------|-----------------|
-| 1 | Click each navbar link while logged in | My Team, Squad, Free agents, Trades, Standings, Playoffs, Matchups, Matches, Leaderboard, Rules all load without error |
+| 1 | Click each navbar link while logged in | My Team, Squad, Free agents, Trades, Standings, Playoffs, Matchups, Rules all load without error |
 | 2 | Mobile menu (narrow screen) | All links accessible |
 
 **Pass / Fail / Notes:** _______________
@@ -584,32 +584,23 @@ IPL format: **Q1** (#1 vs #2) · **Eliminator** (#3 vs #4) · **Q2** · **Final*
 
 ---
 
-## 11. Legacy / upstream pages (lower priority)
+## 11. Rules page and retired pages
 
-These come from the original fork and are **separate** from the salary-cap H2H league flow.
-
-### TC-LEG01 — Matches (`/matches`)
+### TC-R01 — Rules (`/rules`)
 
 | Step | Action | Expected result |
 |------|--------|-----------------|
-| 1 | Open page | Fixture list loads (needs Sportmonks token on server) OR graceful empty/error state |
-| 2 | Per-match player picker | Legacy daily-pick flow (not the 16-player squad system) |
+| 1 | Open page while logged in | Squad, scoring, trades and playoff rules shown |
+| 2 | Admin changes a scoring value, then reload `/rules` | New value shown |
 
 **Pass / Fail / Notes:** _______________
 
-### TC-LEG02 — Leaderboard (`/leaderboard`)
+### TC-R02 — Retired daily-pick pages
 
 | Step | Action | Expected result |
 |------|--------|-----------------|
-| 1 | Open page | Legacy leaderboard loads or empty state |
-
-**Pass / Fail / Notes:** _______________
-
-### TC-LEG03 — Rules (`/rules`)
-
-| Step | Action | Expected result |
-|------|--------|-----------------|
-| 1 | Open page | Page loads (content may still describe old upstream scoring — **known gap**) |
+| 1 | Open `/matches` | Redirects to `/my-team` |
+| 2 | Open `/leaderboard` | Redirects to `/standings` |
 
 **Pass / Fail / Notes:** _______________
 
@@ -651,8 +642,6 @@ Copy this block when filing issues:
 |------|--------|
 | Live CricAPI fixture / score sync | **Not built** (Phase 9) |
 | Automatic lock times from real matches | Manual admin entry only |
-| `/rules` page content | Outdated vs current CPL/H2H rules |
-| `/matches` daily picker | Legacy; not the main league loop |
 | Multi-league public signup | Single shared league only |
 | Real-money / payments | Out of scope |
 | Mobile native app | Out of scope |
