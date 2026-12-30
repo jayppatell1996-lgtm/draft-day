@@ -10,6 +10,7 @@ Postgres via Supabase. Migrations live in `supabase/migrations/` and are applied
 | `node --env-file=.env.local scripts/migrate-cache.js` | `20250419_create_cache_tables.sql` | Sportmonks cache tables |
 | `node --env-file=.env.local scripts/migrate-league-schema.js` | `20250815_league_core_schema.sql` | **Phase 3** league engine tables |
 | `npm run migrate-team-participation` | `20250823_team_participation.sql` | `fantasy_teams.participating`: which teams join the H2H season |
+| `npm run migrate-round-prices` | `20261230_round_prices.sql` | `player_prices.round_id`: the round that set a price |
 
 ## Entity overview
 
@@ -38,7 +39,7 @@ leagues
 |-------|---------|
 | `leagues` | League config: salary cap (120), max teams (12), season label |
 | `players` | Player pool per league; external API id, role, franchise |
-| `player_prices` | Variable pricing history (`effective_to` NULL = current) |
+| `player_prices` | Price history (`effective_to` NULL = current; `round_id` = the round that moved it) |
 | `squads` | One squad per fantasy team; budget, C/VC, free trades banked |
 | `squad_slots` | 16 slots: WK/BAT/BOWL/FLEX (playing) + BENCH |
 | `squad_structure_config` | Admin-editable slot counts (default 1/5/5/1 + 4 bench) |

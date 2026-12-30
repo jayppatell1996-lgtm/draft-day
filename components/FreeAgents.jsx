@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import LockCountdown, { FormBadge, OverseasBadge } from './PlayerPoolBadges';
+import LockCountdown, { FormBadge, OverseasBadge, PriceChange } from './PlayerPoolBadges';
 
 const SORT_LABELS = {
   price_desc: 'Price ↓',
@@ -179,6 +179,7 @@ export default function FreeAgents() {
                     </div>
                     <p className="text-xs text-zinc-500">
                       {player.role} · {player.franchiseName || '—'} · {player.price ?? '—'} cr
+                      <PriceChange change={player.priceChange} />
                       {player.matchesPlayed > 0 && (
                         <span> · {player.seasonPoints} pts ({player.matchesPlayed} m)</span>
                       )}

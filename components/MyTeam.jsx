@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { OverseasBadge } from './PlayerPoolBadges';
+import { OverseasBadge, PriceChange } from './PlayerPoolBadges';
 
 export default function MyTeam() {
   const [squadData, setSquadData] = useState(null);
@@ -54,6 +54,8 @@ export default function MyTeam() {
     (points?.players || []).map((p) => [p.playerId, p.seasonPoints])
   );
 
+  const overCap = squad.budgetRemaining < 0;
+
   const playing = slots.filter((s) => s.is_playing);
   const bench = slots.filter((s) => !s.is_playing);
 
@@ -87,11 +89,14 @@ export default function MyTeam() {
           <p className="mt-1 text-xs text-zinc-500">Sum of player base points</p>
         </div>
         <div className="surface-card p-4">
-          <p className="text-xs uppercase tracking-wide text-zinc-500">Budget left</p>
-          <p className="mt-1 text-2xl font-semibold text-accent-400">
-            {squad.budgetRemaining.toFixed(1)}
+          <p className="text-xs uppercase tracking-wide text-zinc-500">{overCap ? 'Over the cap' : 'Budget left'}
           </p>
-          <p className="mt-1 text-xs text-zinc-500">of {squad.salaryCap} cr</p>
+          <p className={`mt-1 text-2xl font-semibold ${overCap ? 'text-red-400' : 'text-accent-400'}`}>
+            {Math.abs(squad.budgetRemaining).toFixed(1)}
+          </p>
+          <p className="mt-1 text-xs text-zinc-500">
+            Squad value {(squad.salaryCap - squad.budgetRemaining).toFixed(1)} of {squad.salaryCap} cr
+          </p>
         </div>
       </div>
 
@@ -172,6 +177,7 @@ function PlayerRow({ slot, squad, seasonPoints }) {
             </div>
             <p className="text-xs text-zinc-500">
               {slot.player.role} · {slot.player.franchise_name || '—'} · {slot.player.price} cr
+              <PriceChange change={slot.player.price_change} />
             </p>
           </div>
           <div className="text-right">

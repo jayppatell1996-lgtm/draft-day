@@ -123,6 +123,15 @@ export default function AdminTradeRules({ disabled, onMessage, onError, initialD
         <Field label="Playoff trade allowance" name="playoffTradeAllowance" value={form.playoffTradeAllowance} onChange={handleChange} />
         <Field label="Playoff free trades" name="playoffFreeTrades" value={form.playoffFreeTrades} onChange={handleChange} />
       </div>
+      <label className="mt-4 flex items-center gap-3 text-sm text-zinc-300">
+        <input
+          type="checkbox"
+          checked={form.priceChanges !== false}
+          onChange={(e) => setForm((prev) => ({ ...prev, priceChanges: e.target.checked }))}
+          className="h-4 w-4 accent-emerald-500"
+        />
+        Change player prices after each round
+      </label>
       <div className="mt-4 flex flex-wrap gap-3">
         <button type="button" disabled={disabled || Boolean(busy)} onClick={saveRules} className="btn-primary">
           {busy === 'save' ? 'Saving…' : 'Save trade rules'}

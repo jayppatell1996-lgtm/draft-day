@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import LockCountdown, { FormBadge, OverseasBadge } from './PlayerPoolBadges';
+import LockCountdown, { FormBadge, OverseasBadge, PriceChange } from './PlayerPoolBadges';
 
 export default function PlayerProfile({ playerId }) {
   const router = useRouter();
@@ -50,7 +50,7 @@ export default function PlayerProfile({ playerId }) {
     );
   }
 
-  const { stats, history, price, lock } = data;
+  const { stats, history, price, lock, priceHistory = [] } = data;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
@@ -89,6 +89,23 @@ export default function PlayerProfile({ playerId }) {
           <Stat label="Runs / Wkts" value={`${stats.runs} / ${stats.wickets}`} />
         </dl>
       </div>
+
+      {priceHistory.length > 0 && (
+        <section className="surface-card mt-6 p-4">
+          <h2 className="text-sm font-semibold text-white">Price history</h2>
+          <ol className="mt-3 divide-y divide-white/5 text-sm">
+            {priceHistory.map((row, i) => (
+              <li key={i} className="flex justify-between gap-4 py-2">
+                <span className="text-zinc-400">{row.label}</span>
+                <span className="tabular-nums text-zinc-100">
+                  {row.price} cr
+                  {i > 0 && <PriceChange change={row.price - priceHistory[i - 1].price} />}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <section className="surface-card mt-6 p-4">
         <h2 className="text-sm font-semibold text-white">Match history</h2>

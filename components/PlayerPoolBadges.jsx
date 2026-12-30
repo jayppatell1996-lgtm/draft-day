@@ -75,3 +75,19 @@ export function FormBadge({ form, label, className = '' }) {
     </span>
   );
 }
+
+/** How much a price moved in the last round the player played. */
+export function PriceChange({ change }) {
+  if (!change) return null;
+  const up = change > 0;
+  const amount = Math.abs(change).toFixed(1);
+  return (
+    <span
+      className={`ml-1 font-medium ${up ? 'text-emerald-400' : 'text-red-400'}`}
+      title={`Price ${up ? 'up' : 'down'} ${amount} after their last round`}
+    >
+      <span aria-hidden="true">{up ? '▲' : '▼'}</span>
+      <span className="sr-only">{up ? 'up' : 'down'}</span> {amount}
+    </span>
+  );
+}

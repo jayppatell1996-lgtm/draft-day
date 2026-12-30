@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import LockCountdown, { FormBadge, OverseasBadge } from './PlayerPoolBadges';
+import LockCountdown, { FormBadge, OverseasBadge, PriceChange } from './PlayerPoolBadges';
 import {
   assignPlayerToDraftSlot,
   calculateDraftSpent,
   countDraftTrades,
+  draftCapError,
+  saveOrder,
   tradesLeft,
   clearDraftSlot,
   draftIsDirty,
+  draftRoleError,
   validateDraftSquad,
 } from '../lib/squadDraft';
 
@@ -206,8 +209,17 @@ export default function SquadBuilder() {
         setActionError(fullValidation.error);
         return;
       }
-    } else if (draftSpent > squad.salaryCap) {
-      setActionError(`Squad exceeds salary cap (${draftSpent.toFixed(1)} / ${squad.salaryCap}).`);
+    } else {
+      const capError = draftCapError(squadData.slots, draftSlots, squad.salaryCap);
+      if (capError) {
+        setActionError(capError);
+        return;
+      }
+    }
+
+    const roleError = draftRoleError(draftSlots);
+    if (roleError) {
+      setActionError(roleError);
       return;
     }
 
@@ -227,7 +239,7 @@ export default function SquadBuilder() {
     try {
       let latest = squadData;
 
-      for (const draftSlot of draftSlots) {
+      for (const draftSlot of saveOrder(squadData.slots, draftSlots)) {
         const serverSlot = latest.slots.find((s) => s.id === draftSlot.id);
         if (serverSlot?.player_id === draftSlot.player_id) continue;
 
@@ -355,7 +367,8 @@ export default function SquadBuilder() {
               const locked = player.locked;
               const overBudget =
                 selectedSlot &&
-                budgetRemaining + (selectedSlot.player?.price ?? 0) < player.price;
+                budgetRemaining + (selectedSlot.player?.price ?? 0) < player.price &&
+                !(selectedSlot.player && player.price <= selectedSlot.player.price);
               const canPick =
                 Boolean(selectedSlotId) &&
                 !owned &&
@@ -381,6 +394,7 @@ export default function SquadBuilder() {
                     </div>
                     <p className="text-xs text-zinc-400">
                       {player.role} · {player.franchiseName || '—'} · {player.price} cr
+                      <PriceChange change={player.priceChange} />
                       {player.matchesPlayed > 0 && (
                         <span> · {player.seasonPoints} pts ({player.matchesPlayed}m)</span>
                       )}
@@ -493,7 +507,9 @@ export default function SquadBuilder() {
             {draftSpent.toFixed(1)} / {squad.salaryCap}
           </p>
           <p className={`mt-1 text-sm ${budgetRemaining < 0 ? 'text-red-400' : 'text-accent-400'}`}>
-            {budgetRemaining.toFixed(1)} remaining
+            {budgetRemaining < 0
+              ? `${(-budgetRemaining).toFixed(1)} over the cap`
+              : `${budgetRemaining.toFixed(1)} remaining`}
           </p>
         </div>
         <div className="surface-card p-4">
@@ -553,6 +569,7 @@ export default function SquadBuilder() {
                           <p className="truncate font-medium text-zinc-100">{slot.player.full_name}</p>
                           <p className="text-xs text-zinc-400">
                             {slot.player.role} · {slot.player.price} cr
+                            <PriceChange change={slot.player.price_change} />
                             {isCaptain && ' · C'}
                             {isVice && ' · VC'}
                           </p>
