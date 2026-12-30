@@ -7,11 +7,12 @@ Canonical rules for implementation. If code disagrees with this file, fix the co
 - **2–12 fantasy teams**, head-to-head (round-robin scales with team count)
 - Group stage: each team plays every other once (e.g. 12 teams → 11 rounds, 66 fixtures)
 - Standings points: Win **2**, Draw **1**, Loss **0**
-- Top **6** advance to IPL-style playoffs:
+- Top **4** advance to IPL-style playoffs:
   1. Qualifier 1 (#1 vs #2)
   2. Eliminator (#3 vs #4)
   3. Qualifier 2 (Q1 loser vs Eliminator winner)
   4. Final
+- Tied playoff matchup → **higher seed** wins
 - No-result matches **excluded** from scoring
 
 ## Authentication
@@ -41,8 +42,8 @@ Canonical rules for implementation. If code disagrees with this file, fix the co
 
 ## Auto-substitution
 
-- If a **playing** squad member does not feature in the real match XI → highest-scoring **bench** player who **did play** auto-fills
-- Applied **per match** when calculating round scores
+- If a **playing** squad member plays **no real match in the round** → highest-scoring **bench** player who **did play** auto-fills
+- Applied **once per round**, using each player's total points for the round; the vice-captain gets 2× only if the captain played no match in the round
 
 ## Player locks
 
@@ -54,7 +55,7 @@ Canonical rules for implementation. If code disagrees with this file, fix the co
 
 ## Transfers
 
-- **3 free trades per H2H round**, up to **10 banked** (carry-forward)
+- **3 free trades per H2H round**, up to **10 banked** (carry-forward); no more trades once these run out
 - **8** total trades in playoffs (**0** free)
 - Lock-to-lock system (changes between deadlines count)
 - Opponent squad hidden until match starts

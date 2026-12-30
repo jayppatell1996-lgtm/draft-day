@@ -8,6 +8,8 @@ async function run() {
   const { computeFormBadge, FORM_THRESHOLDS } = await import('../lib/playerForm.js');
   const {
     validateDraftSquad,
+    countDraftTrades,
+    tradesLeft,
     assignPlayerToDraftSlot,
     calculateDraftSpent,
   } = await import('../lib/squadDraft.js');
@@ -75,6 +77,13 @@ async function run() {
   testThresholds();
   testDraftValidation();
   testAssignDraft();
+
+  const server = [{ id: 'a', player_id: 'p1' }, { id: 'b', player_id: 'p2' }, { id: 'c', player_id: null }];
+  const draft = [{ id: 'a', player_id: 'p9' }, { id: 'b', player_id: 'p2' }, { id: 'c', player_id: 'p3' }];
+  assert.strictEqual(countDraftTrades(server, draft), 1, 'filling an empty slot is not a trade');
+  assert.strictEqual(tradesLeft({ mode: 'initial_build' }), null);
+  assert.strictEqual(tradesLeft({ mode: 'regular_season', freeTradesAvailable: 2 }), 2);
+  assert.strictEqual(tradesLeft({ mode: 'playoffs', tradesRemainingThisRound: 5 }), 5);
 
   console.log('All player form / squad draft tests passed.');
 }

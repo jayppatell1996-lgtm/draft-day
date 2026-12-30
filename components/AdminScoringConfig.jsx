@@ -152,7 +152,8 @@ export default function AdminScoringConfig({ disabled, onMessage, onError, initi
             <Field label="Economy under 4" name="economyUnder4" value={form.economyUnder4} onChange={handleChange} />
             <Field label="Economy under 5" name="economyUnder5" value={form.economyUnder5} onChange={handleChange} />
             <Field label="Economy under 6" name="economyUnder6" value={form.economyUnder6} onChange={handleChange} />
-            <Field label="Economy 8–10 penalty" name="economyUnder8" value={form.economyUnder8} onChange={handleChange} />
+            <Field label="Economy 7–7.99 penalty" name="economyUnder8" value={form.economyUnder8} onChange={handleChange} />
+            <Field label="Economy 8–9.99 penalty" name="economyUnder10" value={form.economyUnder10} onChange={handleChange} />
             <Field label="Economy 10+ penalty" name="economyOver10" value={form.economyOver10} onChange={handleChange} />
           </div>
         </section>

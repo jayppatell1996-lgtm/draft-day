@@ -100,7 +100,7 @@ export default function LeagueRules() {
         <RuleList>
           <li>Build one squad for the whole season and stay under the salary cap.</li>
           <li>Each round you play one other team head to head. The higher fantasy score wins.</li>
-          <li>Every team in the season plays every other team once, then the top teams go to playoffs.</li>
+          <li>Every team in the season plays every other team once, then the top {MIN_PLAYOFF_TEAMS} go to playoffs.</li>
         </RuleList>
       </Section>
 
@@ -126,13 +126,14 @@ export default function LeagueRules() {
         <RuleList>
           <li>Your captain scores {scoring.captainMultiplier}× points. Your vice-captain scores normal points.</li>
           <li>
-            Points are worked out one real match at a time. In a match your captain doesn&apos;t play in, your
-            vice-captain gets the {scoring.captainMultiplier}× instead if they play in it.
+            If your captain doesn&apos;t play in any real match during the round, your vice-captain gets the{' '}
+            {scoring.captainMultiplier}× instead.
           </li>
           <li>
-            If a starter doesn&apos;t play in a match, your highest-scoring bench player who did play in it
-            takes that spot automatically. Each bench player can fill one spot per match.
+            If a starter doesn&apos;t play in any real match during the round, your highest-scoring bench player
+            who did play takes that spot automatically. Each bench player can fill one spot.
           </li>
+          <li>Otherwise, bench players don&apos;t score for you.</li>
         </RuleList>
       </Section>
 
@@ -192,7 +193,7 @@ export default function LeagueRules() {
           <li>Changes are unlimited until the season schedule is out and your squad is full.</li>
           <li>
             After that you get {trades.freeTradesPerRound} free trades each round. Unused ones carry over, up to{' '}
-            {trades.maxBankedFreeTrades} saved.
+            {trades.maxBankedFreeTrades} saved. When you run out, you can&apos;t trade until the next round.
           </li>
           <li>You get {trades.playoffTradeAllowance} trades in total for the playoffs. Saved trades don&apos;t carry in.</li>
           <li>Once a real team&apos;s lock time passes, you can&apos;t trade its players in or out.</li>
@@ -204,12 +205,13 @@ export default function LeagueRules() {
         <RuleList>
           <li>
             Win: {STANDINGS_POINTS.win} points. Draw: {STANDINGS_POINTS.draw} point. Loss: {STANDINGS_POINTS.loss}{' '}
-            points. Teams level on points are split by wins.
+            points. Teams level on points are split by wins, then by total fantasy points.
           </li>
-          <li>Playoffs need at least {MIN_PLAYOFF_TEAMS} teams in the season.</li>
+          <li>The top {MIN_PLAYOFF_TEAMS} teams in the standings go to the playoffs.</li>
           <li>Qualifier 1: 1st plays 2nd. The winner goes straight to the final.</li>
           <li>Eliminator: 3rd plays 4th. The loser is out.</li>
           <li>Qualifier 2: the Qualifier 1 loser plays the Eliminator winner for the other place in the final.</li>
+          <li>If a playoff matchup is tied, the team that finished higher in the standings wins.</li>
         </RuleList>
       </Section>
     </div>

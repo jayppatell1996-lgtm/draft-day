@@ -52,7 +52,7 @@ Season-long **salary-cap head-to-head** fantasy cricket league (CricBattle-style
 
 - [x] Round-robin generator (2–12 teams; each pair once; rounds/matchups scale with team count)
 - [x] `rounds` + `h2h_matchups` schedule creation (script + admin API)
-- [x] W/D/L standings (2 / 1 / 0; no-result excluded)
+- [x] W/D/L standings (2 / 1 / 0; no-result excluded; level teams split by wins, then total fantasy points)
 - [x] `/standings` league table
 - [x] `/matchups` head-to-head page per round
 - [x] Generate schedule when 2+ teams registered (admin button or `scripts/init-h2h-schedule.js`)
@@ -71,7 +71,7 @@ Season-long **salary-cap head-to-head** fantasy cricket league (CricBattle-style
 ## Phase 7 — Auto-sub (`feature/07-auto-sub`) ✓
 
 - [x] If playing player doesn't feature → highest-scoring bench player who played fills in
-- [x] Applied per match at round score calculation (`lib/effectiveLineup.js`)
+- [x] Applied once per round at round score calculation (`lib/effectiveLineup.js`)
 - [x] Captain cascade when captain doesn't play (vice gets 2×)
 - [x] Unit tests (`npm run test:lineup`)
 
@@ -100,14 +100,14 @@ Phase 13 complete — build live sync last. Until then, use admin mock fixture s
 
 ## Phase 10 — Playoffs (`feature/10-playoffs`) ✓
 
-Top 6 → IPL format (`v0.9.0-playoffs`):
+Top 4 → IPL format (`v0.9.0-playoffs`):
 
 - [x] Qualifier 1 (#1 vs #2)
 - [x] Eliminator (#3 vs #4)
 - [x] Qualifier 2 (loser Q1 vs winner Eliminator)
 - [x] Final
 - [x] Bracket auto-advances when playoff round scores are recalculated
-- [x] `/playoffs` bracket UI + top-6 cut line on standings
+- [x] `/playoffs` bracket UI + top-4 cut line on standings
 - [x] Admin **Start playoffs** + migration (`npm run migrate-playoffs`)
 - [x] Unit tests (`npm run test:playoffs`)
 

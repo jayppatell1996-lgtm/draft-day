@@ -13,9 +13,12 @@ async function run() {
     winnerTeamId,
     loserTeamId,
     isMatchupDecided,
+    getSeedOrder,
+    applyTieBreak,
     regularSeasonComplete,
     MIN_PLAYOFF_TEAMS,
   } = await import('../lib/playoffs.js');
+  const { compareStandings } = await import('../lib/roundRobin.js');
 
   const standings = [
     { teamId: 't1', teamName: 'Alpha' },
@@ -29,10 +32,27 @@ async function run() {
 
   function testSeeding() {
     const seeds = seedTeamsFromStandings(standings);
-    assert.strictEqual(seeds.length, MIN_PLAYOFF_TEAMS);
+    assert.strictEqual(MIN_PLAYOFF_TEAMS, 4);
+    assert.strictEqual(seeds.length, 4);
     assert.strictEqual(seeds[0].seed, 1);
     assert.strictEqual(seeds[0].teamId, 't1');
-    assert.strictEqual(seeds[5].teamName, 'Foxtrot');
+    assert.strictEqual(seeds[3].teamName, 'Delta');
+  }
+
+  function testStandingsOrder() {
+    const row = (teamName, points, wins, scored) => ({ teamName, points, wins, scored });
+    const order = [
+      row('Alpha', 8, 3, 900),
+      row('Bravo', 8, 4, 500.1),
+      row('Zulu', 8, 4, 500.2),
+      row('Yankee', 10, 5, 100),
+      row('Delta', 6, 3, 0.1 + 0.2),
+      row('Charlie', 6, 3, 0.3),
+    ].sort(compareStandings);
+    assert.deepStrictEqual(
+      order.map((r) => r.teamName),
+      ['Yankee', 'Zulu', 'Bravo', 'Alpha', 'Charlie', 'Delta']
+    );
   }
 
   function testInitialPairings() {
@@ -71,6 +91,25 @@ async function run() {
     assert.strictEqual(isMatchupDecided({ result: 'draw' }), false);
   }
 
+  function testTiesGoToHigherSeed() {
+    const seedOrder = getSeedOrder(
+      { homeTeamId: 't1', awayTeamId: 't2' },
+      { homeTeamId: 't3', awayTeamId: 't4' }
+    );
+    // In the final the higher seed can be the away team.
+    const final = applyTieBreak(
+      { homeTeamId: 't2', awayTeamId: 't1', result: 'draw' },
+      seedOrder
+    );
+    assert.strictEqual(winnerTeamId(final), 't1');
+    assert.strictEqual(loserTeamId(final), 't2');
+    assert.strictEqual(isMatchupDecided(final), true);
+
+    const win = { homeTeamId: 't1', awayTeamId: 't2', result: 'away_win' };
+    assert.strictEqual(applyTieBreak(win, seedOrder), win);
+    assert.strictEqual(applyTieBreak(null, seedOrder), null);
+  }
+
   function testRegularSeasonComplete() {
     assert.strictEqual(regularSeasonComplete({ totalMatchups: 10, completedMatchups: 9 }), false);
     assert.strictEqual(regularSeasonComplete({ totalMatchups: 10, completedMatchups: 10 }), true);
@@ -79,15 +118,17 @@ async function run() {
 
   function testMinTeamsGuard() {
     assert.throws(
-      () => seedTeamsFromStandings(standings.slice(0, 5)),
-      /Need at least 6 teams/
+      () => seedTeamsFromStandings(standings.slice(0, 3)),
+      /Need at least 4 teams/
     );
   }
 
   testSeeding();
+  testStandingsOrder();
   testInitialPairings();
   testQ2AndFinal();
   testWinnerLoser();
+  testTiesGoToHigherSeed();
   testRegularSeasonComplete();
   testMinTeamsGuard();
 
