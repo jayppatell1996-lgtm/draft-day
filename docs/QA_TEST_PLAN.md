@@ -5,7 +5,7 @@
 **Production URL:** https://draft-day-umber.vercel.app  
 **Last updated:** December 2026
 
-For a friend testing as an ordinary manager, without admin or scoring, use [FRIEND_TEST_PLAN.md](FRIEND_TEST_PLAN.md) instead.
+**Testing as a friend?** Go straight to [Section 3](#3-friend-test-manager-only-no-scoring).
 
 Use this document to QA everything shipped so far. **Live cricket data sync (Phase 9) is not included** — scores and lock times are entered manually by an admin for testing.
 
@@ -76,15 +76,52 @@ Create these accounts on the test URL (or fill in your own emails and keep this 
 For each test case:
 
 - **Pass** — works exactly as expected  
-- **Fail** — wrong behaviour, error message, or crash (log details in Section 12)  
+- **Fail** — wrong behaviour, error message, or crash (log details in Section 13)  
 - **Blocked** — cannot test yet (e.g. need admin action first)  
 - **N/A** — not applicable to your test session  
 
-Suggested order: **Section 3 → 4 → 5 → 6 → 7**, then admin sections **8–9**, then playoffs **10** if time allows.
+Suggested order: **Section 4 → 5 → 6 → 7 → 8**, then admin sections **9–10**, then playoffs **11** if time allows.
 
 ---
 
-## 3. Authentication & access
+## 3. Friend test (manager only, no scoring)
+
+For someone testing as an ordinary manager. Admin, scoring, matchups and playoffs are left out.
+
+**Login**
+
+| | |
+|---|---|
+| Site | https://draft-day-umber.vercel.app |
+| Email | `friend.tester@example.com` |
+| Password | Sent privately. This repo is public, so never write it here. |
+| Team | Friend Tester (not an admin, and not in the season) |
+
+**Don't press Delete account.** It permanently removes the test login.
+
+Use a computer for steps 1 to 10 and a phone for step 11.
+
+| # | Test | What to do | Result |
+|---|------|------------|--------|
+| 1 | TC-A03 | Sign in, sign out and try a wrong password | |
+| 2 | TC-A02 | Sign-up mistakes. No account should be created | |
+| 3 | TC-S06 | Search, filter and sort players | |
+| 4 | TC-S01, TC-S02 | Build, discard, save and reload a full squad | |
+| 5 | TC-S03 | Spend up to the salary cap | |
+| 6 | TC-S05 | Captain and vice-captain | |
+| 7 | TC-S04, TC-T01 | Swap a player, then try one in the wrong position | |
+| 8 | TC-M02, TC-M03 | Free agents and player pages. Points and history are empty for now | |
+| 9 | TC-M04 | Trade history | |
+| 10 | TC-M05, TC-R01 (step 1), TC-R02 | Open every page, and read Rules as if you were new. Then add `/admin` to the site address: you should be sent back to My Team | |
+| 11 | TC-M05 on a phone | Open every page, then tap a squad slot, pick a player from the list that slides up, and save | |
+
+Standings, Matchups and Playoffs only show "no schedule yet" style messages until the season starts.
+
+Try to break things. If something is confusing or ugly, report that too, even if it works. Use the template in Section 13.
+
+---
+
+## 4. Authentication & access
 
 ### TC-A01 — Sign up (new manager)
 
@@ -113,7 +150,7 @@ Suggested order: **Section 3 → 4 → 5 → 6 → 7**, then admin sections **8�
 
 | Step | Action | Expected result |
 |------|--------|-----------------|
-| 1 | Log out (navbar menu) | Redirected to `/login` |
+| 1 | Press **Account**, then **Log out** | Redirected to `/login` |
 | 2 | Log in with correct email + password | Success; navbar shows team name |
 | 3 | Log in with wrong password | “Invalid email or password” (no crash) |
 | 4 | Visit `/squad` while logged out | Redirected to login |
@@ -148,7 +185,9 @@ Suggested order: **Section 3 → 4 → 5 → 6 → 7**, then admin sections **8�
 
 ---
 
-## 4. Squad builder (`/squad`)
+## 5. Squad builder (`/squad`)
+
+Player prices run from 4 to 12 credits, based on past T20 results.
 
 Default rules: **120 credits · 16 players · 1 WK · 5 BAT · 5 BOWL · 1 FLEX · 4 BENCH**. All-rounders (AR) can fill BAT or BOWL slots.
 
@@ -187,7 +226,7 @@ Default rules: **120 credits · 16 players · 1 WK · 5 BAT · 5 BOWL · 1 FLEX 
 
 | Step | Action | Expected result |
 |------|--------|-----------------|
-| 1 | Try placing a pure bowler in WK slot | Error or blocked on save |
+| 1 | Put a bowler in the WK slot and save | “can't fill the WK slot” message. Nothing is saved and your picks stay on screen |
 | 2 | Place an AR in a BAT or BOWL slot | Allowed |
 | 3 | Save full valid squad | Success |
 
@@ -199,7 +238,7 @@ Default rules: **120 credits · 16 players · 1 WK · 5 BAT · 5 BOWL · 1 FLEX 
 |------|--------|-----------------|
 | 1 | Set **C** and **VC** on two different filled slots | Badges show on squad |
 | 2 | Save and open `/my-team` | C / VC badges visible there too |
-| 3 | Try same player as C and VC | Prevented or error on save |
+| 3 | Press **Vice** on your captain | The captain mark moves off, so one player is never both |
 
 **Pass / Fail / Notes:** _______________
 
@@ -217,7 +256,7 @@ Default rules: **120 credits · 16 players · 1 WK · 5 BAT · 5 BOWL · 1 FLEX 
 
 ### TC-S07 — Transfer (swap) in squad builder
 
-*Requires H2H schedule generated and transfer window open — see Section 7.*
+*Requires H2H schedule generated and transfer window open — see Section 8.*
 
 | Step | Action | Expected result |
 |------|--------|-----------------|
@@ -229,7 +268,7 @@ Default rules: **120 credits · 16 players · 1 WK · 5 BAT · 5 BOWL · 1 FLEX 
 
 ---
 
-## 5. Manager pages (read-only & browsing)
+## 6. Manager pages (read-only & browsing)
 
 ### TC-M01 — My Team (`/my-team`)
 
@@ -270,7 +309,7 @@ Default rules: **120 credits · 16 players · 1 WK · 5 BAT · 5 BOWL · 1 FLEX 
 
 | Step | Action | Expected result |
 |------|--------|-----------------|
-| 1 | Open `/trades` after squad picks / swaps | Entries listed with timestamps |
+| 1 | Open `/trades` after building a squad | Added players listed with timestamps. Swaps are only listed once the season starts |
 | 2 | Filter by round (if schedule exists) | Entries filter correctly |
 | 3 | Transfer window summary | Matches squad builder / free agents |
 
@@ -287,7 +326,7 @@ Default rules: **120 credits · 16 players · 1 WK · 5 BAT · 5 BOWL · 1 FLEX 
 
 ---
 
-## 6. League & head-to-head
+## 7. League & head-to-head
 
 ### TC-L01 — Generate schedule (admin)
 
@@ -314,7 +353,7 @@ Default rules: **120 credits · 16 players · 1 WK · 5 BAT · 5 BOWL · 1 FLEX 
 
 ### TC-L03 — Standings updates after scoring
 
-*Requires admin to score a fixture and recalculate — Section 8.*
+*Requires admin to score a fixture and recalculate — Section 10.*
 
 | Step | Action | Expected result |
 |------|--------|-----------------|
@@ -326,7 +365,7 @@ Default rules: **120 credits · 16 players · 1 WK · 5 BAT · 5 BOWL · 1 FLEX 
 
 ---
 
-## 7. Transfers & locks
+## 8. Transfers & locks
 
 Default trade rules: **3 free trades per H2H round**, max **10 banked**, **8 playoff trades (0 free)**. Admin can change these under `/admin`.
 
@@ -334,8 +373,8 @@ Default trade rules: **3 free trades per H2H round**, max **10 banked**, **8 pla
 
 | Step | Action | Expected result |
 |------|--------|-----------------|
-| 1 | New account before schedule | Unlimited picks until first full save |
-| 2 | After 16 saved | Mode may change once schedule + locks active |
+| 1 | Before the schedule exists, swap a player and save | Saved. Swaps are unlimited |
+| 2 | After the schedule exists and 16 are saved | Trade limits apply |
 
 **Pass / Fail / Notes:** _______________
 
@@ -343,7 +382,7 @@ Default trade rules: **3 free trades per H2H round**, max **10 banked**, **8 pla
 
 | Step | Action | Expected result |
 |------|--------|-----------------|
-| 1 | Admin adds lock time for a franchise (Section 8) | Saved in admin Locks section |
+| 1 | Admin adds lock time for a franchise (Section 9) | Saved in admin Locks section |
 | 2 | Manager opens `/free-agents` | Countdown on affected players |
 | 3 | Manager tries to transfer a locked player | Blocked with clear message |
 | 4 | After lock time passes | Player transferable again (if window open) |
@@ -362,7 +401,7 @@ Default trade rules: **3 free trades per H2H round**, max **10 banked**, **8 pla
 
 ---
 
-## 8. Admin panel (`/admin`)
+## 9. Admin panel (`/admin`)
 
 **Admin only.** Page should load without database errors (single bootstrap load).
 
@@ -471,7 +510,7 @@ Default trade rules: **3 free trades per H2H round**, max **10 banked**, **8 pla
 
 ---
 
-## 9. Scoring & H2H results (admin workflow)
+## 10. Scoring & H2H results (admin workflow)
 
 This simulates real match data until Phase 9 (live sync) ships.
 
@@ -510,7 +549,7 @@ This simulates real match data until Phase 9 (live sync) ships.
       "featuredInXi": true,
       "stats": {
         "wickets": 2,
-        "oversBowled": 4,
+        "overs": 4,
         "runsConceded": 28,
         "maidens": 0
       }
@@ -549,7 +588,7 @@ Design intent (hard to eyeball without known lineups):
 
 ---
 
-## 10. Playoffs (optional — needs 4+ teams & completed regular season)
+## 11. Playoffs (optional — needs 4+ teams & completed regular season)
 
 IPL format: **Q1** (#1 vs #2) · **Eliminator** (#3 vs #4) · **Q2** · **Final**.
 
@@ -587,7 +626,7 @@ IPL format: **Q1** (#1 vs #2) · **Eliminator** (#3 vs #4) · **Q2** · **Final*
 
 ---
 
-## 11. Rules page and retired pages
+## 12. Rules page and retired pages
 
 ### TC-R01 — Rules (`/rules`)
 
@@ -609,7 +648,7 @@ IPL format: **Q1** (#1 vs #2) · **Eliminator** (#3 vs #4) · **Q2** · **Final*
 
 ---
 
-## 12. Bug report template
+## 13. Bug report template
 
 Copy this block when filing issues:
 
@@ -639,7 +678,7 @@ Copy this block when filing issues:
 
 ---
 
-## 13. Known limitations (not bugs)
+## 14. Known limitations (not bugs)
 
 | Item | Status |
 |------|--------|
@@ -651,7 +690,7 @@ Copy this block when filing issues:
 
 ---
 
-## 14. Quick smoke test (15 minutes)
+## 15. Quick smoke test (15 minutes)
 
 For a fast sanity check before a full pass:
 
@@ -670,7 +709,7 @@ For a fast sanity check before a full pass:
 
 ---
 
-## 15. Sign-off
+## 16. Sign-off
 
 | Tester | Date | Build / URL tested | Overall result |
 |--------|------|-------------------|----------------|

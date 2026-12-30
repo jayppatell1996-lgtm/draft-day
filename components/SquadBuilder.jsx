@@ -8,6 +8,7 @@ import {
   tradesLeft,
   clearDraftSlot,
   draftIsDirty,
+  draftRoleError,
   validateDraftSquad,
 } from '../lib/squadDraft';
 
@@ -208,6 +209,12 @@ export default function SquadBuilder() {
       }
     } else if (draftSpent > squad.salaryCap) {
       setActionError(`Squad exceeds salary cap (${draftSpent.toFixed(1)} / ${squad.salaryCap}).`);
+      return;
+    }
+
+    const roleError = draftRoleError(draftSlots);
+    if (roleError) {
+      setActionError(roleError);
       return;
     }
 
