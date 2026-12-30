@@ -205,7 +205,7 @@ export default function LeagueRules() {
         <RuleList>
           <li>
             Win: {STANDINGS_POINTS.win} points. Draw: {STANDINGS_POINTS.draw} point. Loss: {STANDINGS_POINTS.loss}{' '}
-            points. Teams level on points are split by wins.
+            points. Teams level on points are split by wins, then by total fantasy points.
           </li>
           <li>The top {MIN_PLAYOFF_TEAMS} teams in the standings go to the playoffs.</li>
           <li>Qualifier 1: 1st plays 2nd. The winner goes straight to the final.</li>

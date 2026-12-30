@@ -13,7 +13,7 @@ export default function StandingsPage() {
           <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-400">Head-to-head</p>
             <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white">League Standings</h1>
-            <p className="mt-2 text-sm text-zinc-400">11-round round-robin · Win 2 · Draw 1 · Loss 0</p>
+            <p className="mt-2 text-sm text-zinc-400">Everyone plays everyone once · Win 2 · Draw 1 · Loss 0</p>
           </div>
         </div>
         <LeagueStandings />

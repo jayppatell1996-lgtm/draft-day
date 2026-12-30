@@ -190,17 +190,20 @@ export default function LeagueStandings() {
         </div>
       ) : (
         <div className="surface-card overflow-hidden">
-          <div className="table-scroll">
+          <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-white/10 text-xs uppercase tracking-wide text-zinc-500">
-                <th className="px-2 py-2 sm:px-4 sm:py-3">#</th>
-                <th className="px-2 py-2 sm:px-4 sm:py-3">Team</th>
-                <th className="px-2 py-2 text-center sm:px-4 sm:py-3">P</th>
-                <th className="px-2 py-2 text-center sm:px-4 sm:py-3">W</th>
-                <th className="px-2 py-2 text-center sm:px-4 sm:py-3">D</th>
-                <th className="px-2 py-2 text-center sm:px-4 sm:py-3">L</th>
-                <th className="px-2 py-2 text-center sm:px-4 sm:py-3">Pts</th>
+                <th className="px-1.5 py-2 sm:px-4 sm:py-3">#</th>
+                <th className="px-1.5 py-2 sm:px-4 sm:py-3">Team</th>
+                <th className="px-1.5 py-2 text-center sm:px-4 sm:py-3">P</th>
+                <th className="px-1.5 py-2 text-center sm:px-4 sm:py-3">W</th>
+                <th className="px-1.5 py-2 text-center sm:px-4 sm:py-3">D</th>
+                <th className="px-1.5 py-2 text-center sm:px-4 sm:py-3">L</th>
+                <th className="px-1.5 py-2 text-center sm:px-4 sm:py-3">
+                  <abbr title="Total fantasy points" className="no-underline">FP</abbr>
+                </th>
+                <th className="px-1.5 py-2 text-center sm:px-4 sm:py-3">Pts</th>
               </tr>
             </thead>
             <tbody>
@@ -211,25 +214,28 @@ export default function LeagueStandings() {
                     row.teamId === myTeamId ? 'bg-accent-500/10' : ''
                   } ${showPlayoffLine && index === MIN_PLAYOFF_TEAMS - 1 ? 'border-b-2 border-accent-500/40' : ''}`}
                 >
-                  <td className="px-2 py-2 text-zinc-500 sm:px-4 sm:py-3">{index + 1}</td>
-                  <td className="px-2 py-2 font-medium text-zinc-100 sm:px-4 sm:py-3">
+                  <td className="px-1.5 py-2 text-zinc-500 sm:px-4 sm:py-3">{index + 1}</td>
+                  <td className="px-1.5 py-2 font-medium text-zinc-100 sm:px-4 sm:py-3">
                     {row.teamName}
                     {row.teamId === myTeamId && (
                       <span className="ml-2 text-xs text-accent-400">You</span>
                     )}
                   </td>
-                  <td className="px-2 py-2 text-center text-zinc-300 sm:px-4 sm:py-3">{row.played}</td>
-                  <td className="px-2 py-2 text-center text-zinc-300 sm:px-4 sm:py-3">{row.wins}</td>
-                  <td className="px-2 py-2 text-center text-zinc-300 sm:px-4 sm:py-3">{row.draws}</td>
-                  <td className="px-2 py-2 text-center text-zinc-300 sm:px-4 sm:py-3">{row.losses}</td>
-                  <td className="px-2 py-2 text-center font-semibold text-white sm:px-4 sm:py-3">{row.points}</td>
+                  <td className="px-1.5 py-2 text-center text-zinc-300 sm:px-4 sm:py-3">{row.played}</td>
+                  <td className="px-1.5 py-2 text-center text-zinc-300 sm:px-4 sm:py-3">{row.wins}</td>
+                  <td className="px-1.5 py-2 text-center text-zinc-300 sm:px-4 sm:py-3">{row.draws}</td>
+                  <td className="px-1.5 py-2 text-center text-zinc-300 sm:px-4 sm:py-3">{row.losses}</td>
+                  <td className="px-1.5 py-2 text-center tabular-nums text-zinc-300 sm:px-4 sm:py-3">
+                    {Math.round(row.scored * 100) / 100}
+                  </td>
+                  <td className="px-1.5 py-2 text-center font-semibold text-white sm:px-4 sm:py-3">{row.points}</td>
                 </tr>
               ))}
             </tbody>
           </table>
           </div>
           <p className="px-4 py-3 text-xs text-zinc-500">
-            Points: Win 2 · Draw 1 · Loss 0. Fantasy points drive H2H results (Phase 8).
+            Points: Win 2 · Draw 1 · Loss 0. Level teams are split by wins, then total fantasy points (FP).
             {showPlayoffLine && (
               <span className="text-accent-400"> Top {MIN_PLAYOFF_TEAMS} qualify for IPL playoffs.</span>
             )}

@@ -52,7 +52,7 @@ Season-long **salary-cap head-to-head** fantasy cricket league (CricBattle-style
 
 - [x] Round-robin generator (2–12 teams; each pair once; rounds/matchups scale with team count)
 - [x] `rounds` + `h2h_matchups` schedule creation (script + admin API)
-- [x] W/D/L standings (2 / 1 / 0; no-result excluded)
+- [x] W/D/L standings (2 / 1 / 0; no-result excluded; level teams split by wins, then total fantasy points)
 - [x] `/standings` league table
 - [x] `/matchups` head-to-head page per round
 - [x] Generate schedule when 2+ teams registered (admin button or `scripts/init-h2h-schedule.js`)

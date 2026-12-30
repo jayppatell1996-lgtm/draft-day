@@ -18,6 +18,7 @@ async function run() {
     regularSeasonComplete,
     MIN_PLAYOFF_TEAMS,
   } = await import('../lib/playoffs.js');
+  const { compareStandings } = await import('../lib/roundRobin.js');
 
   const standings = [
     { teamId: 't1', teamName: 'Alpha' },
@@ -36,6 +37,22 @@ async function run() {
     assert.strictEqual(seeds[0].seed, 1);
     assert.strictEqual(seeds[0].teamId, 't1');
     assert.strictEqual(seeds[3].teamName, 'Delta');
+  }
+
+  function testStandingsOrder() {
+    const row = (teamName, points, wins, scored) => ({ teamName, points, wins, scored });
+    const order = [
+      row('Alpha', 8, 3, 900),
+      row('Bravo', 8, 4, 500.1),
+      row('Zulu', 8, 4, 500.2),
+      row('Yankee', 10, 5, 100),
+      row('Delta', 6, 3, 0.1 + 0.2),
+      row('Charlie', 6, 3, 0.3),
+    ].sort(compareStandings);
+    assert.deepStrictEqual(
+      order.map((r) => r.teamName),
+      ['Yankee', 'Zulu', 'Bravo', 'Alpha', 'Charlie', 'Delta']
+    );
   }
 
   function testInitialPairings() {
@@ -107,6 +124,7 @@ async function run() {
   }
 
   testSeeding();
+  testStandingsOrder();
   testInitialPairings();
   testQ2AndFinal();
   testWinnerLoser();
