@@ -12,6 +12,7 @@ Canonical rules for implementation. If code disagrees with this file, fix the co
   2. Eliminator (#3 vs #4)
   3. Qualifier 2 (Q1 loser vs Eliminator winner)
   4. Final
+- Tied playoff matchup → **higher seed** wins
 - No-result matches **excluded** from scoring
 
 ## Authentication

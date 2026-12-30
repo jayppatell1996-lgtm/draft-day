@@ -9,8 +9,12 @@ function resultLabel(matchup) {
       return `${matchup.homeName} won`;
     case 'away_win':
       return `${matchup.awayName} won`;
-    case 'draw':
-      return 'Draw';
+    case 'draw': {
+      if (!matchup.tieWinnerTeamId) return 'Tied';
+      const winner =
+        matchup.tieWinnerTeamId === matchup.homeTeamId ? matchup.homeName : matchup.awayName;
+      return `Tied — ${winner} won as the higher seed`;
+    }
     case 'no_result':
       return 'No result';
     default:
@@ -54,7 +58,7 @@ function MatchupCard({ matchup, highlight }) {
       </div>
       {decided && (
         <p className="mt-3 text-center text-xs font-medium text-accent-300">
-          {resultLabel(matchup.result)}
+          {resultLabel(matchup)}
         </p>
       )}
       {!decided && (

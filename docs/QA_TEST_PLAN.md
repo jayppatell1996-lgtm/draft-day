@@ -569,6 +569,7 @@ IPL format: **Q1** (#1 vs #2) · **Eliminator** (#3 vs #4) · **Q2** · **Final*
 | 1 | Admin scores playoff round fixtures | |
 | 2 | Admin recalculates that round | |
 | 3 | Refresh `/playoffs` | Q2 / Final slots fill with winners/losers automatically |
+| 4 | Playoff matchup ends level | Higher seed wins and the bracket advances |
 
 **Pass / Fail / Notes:** _______________
 

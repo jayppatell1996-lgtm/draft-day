@@ -211,6 +211,7 @@ export default function LeagueRules() {
           <li>Qualifier 1: 1st plays 2nd. The winner goes straight to the final.</li>
           <li>Eliminator: 3rd plays 4th. The loser is out.</li>
           <li>Qualifier 2: the Qualifier 1 loser plays the Eliminator winner for the other place in the final.</li>
+          <li>If a playoff matchup is tied, the team that finished higher in the standings wins.</li>
         </RuleList>
       </Section>
     </div>

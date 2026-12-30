@@ -13,6 +13,8 @@ async function run() {
     winnerTeamId,
     loserTeamId,
     isMatchupDecided,
+    getSeedOrder,
+    applyTieBreak,
     regularSeasonComplete,
     MIN_PLAYOFF_TEAMS,
   } = await import('../lib/playoffs.js');
@@ -71,6 +73,25 @@ async function run() {
     assert.strictEqual(isMatchupDecided({ result: 'draw' }), false);
   }
 
+  function testTiesGoToHigherSeed() {
+    const seedOrder = getSeedOrder(
+      { homeTeamId: 't1', awayTeamId: 't2' },
+      { homeTeamId: 't3', awayTeamId: 't4' }
+    );
+    // In the final the higher seed can be the away team.
+    const final = applyTieBreak(
+      { homeTeamId: 't2', awayTeamId: 't1', result: 'draw' },
+      seedOrder
+    );
+    assert.strictEqual(winnerTeamId(final), 't1');
+    assert.strictEqual(loserTeamId(final), 't2');
+    assert.strictEqual(isMatchupDecided(final), true);
+
+    const win = { homeTeamId: 't1', awayTeamId: 't2', result: 'away_win' };
+    assert.strictEqual(applyTieBreak(win, seedOrder), win);
+    assert.strictEqual(applyTieBreak(null, seedOrder), null);
+  }
+
   function testRegularSeasonComplete() {
     assert.strictEqual(regularSeasonComplete({ totalMatchups: 10, completedMatchups: 9 }), false);
     assert.strictEqual(regularSeasonComplete({ totalMatchups: 10, completedMatchups: 10 }), true);
@@ -88,6 +109,7 @@ async function run() {
   testInitialPairings();
   testQ2AndFinal();
   testWinnerLoser();
+  testTiesGoToHigherSeed();
   testRegularSeasonComplete();
   testMinTeamsGuard();
 
