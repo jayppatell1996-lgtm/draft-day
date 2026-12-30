@@ -4,6 +4,8 @@ import LockCountdown, { FormBadge, OverseasBadge } from './PlayerPoolBadges';
 import {
   assignPlayerToDraftSlot,
   calculateDraftSpent,
+  countDraftTrades,
+  tradesLeft,
   clearDraftSlot,
   draftIsDirty,
   validateDraftSquad,
@@ -206,6 +208,16 @@ export default function SquadBuilder() {
       }
     } else if (draftSpent > squad.salaryCap) {
       setActionError(`Squad exceeds salary cap (${draftSpent.toFixed(1)} / ${squad.salaryCap}).`);
+      return;
+    }
+
+    // Changes save one at a time, so check the limit first to avoid saving only some of them.
+    const available = tradesLeft(transferWindow);
+    const needed = countDraftTrades(squadData.slots, draftSlots);
+    if (available != null && needed > available) {
+      setActionError(
+        `These changes need ${needed} trade${needed === 1 ? '' : 's'}, but you have ${available} left. Nothing was saved.`
+      );
       return;
     }
 

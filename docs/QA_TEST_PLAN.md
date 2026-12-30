@@ -535,7 +535,7 @@ This simulates real match data until Phase 9 (live sync) ships.
 
 Design intent (hard to eyeball without known lineups):
 
-- Non-playing starter → highest-scoring **bench** player who **did** play substitutes in  
+- Starter who plays **no match in the round** → highest-scoring **bench** player who **did** play substitutes in  
 - Captain gets **2×** base points; vice-captain **1×** (no extra VC bonus beyond base)
 
 | Step | Action | Expected result |

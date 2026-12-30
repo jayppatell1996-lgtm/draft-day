@@ -41,8 +41,8 @@ Canonical rules for implementation. If code disagrees with this file, fix the co
 
 ## Auto-substitution
 
-- If a **playing** squad member does not feature in the real match XI → highest-scoring **bench** player who **did play** auto-fills
-- Applied **per match** when calculating round scores
+- If a **playing** squad member plays **no real match in the round** → highest-scoring **bench** player who **did play** auto-fills
+- Applied **once per round**, using each player's total points for the round; the vice-captain gets 2× only if the captain played no match in the round
 
 ## Player locks
 
@@ -54,7 +54,7 @@ Canonical rules for implementation. If code disagrees with this file, fix the co
 
 ## Transfers
 
-- **3 free trades per H2H round**, up to **10 banked** (carry-forward)
+- **3 free trades per H2H round**, up to **10 banked** (carry-forward); no more trades once these run out
 - **8** total trades in playoffs (**0** free)
 - Lock-to-lock system (changes between deadlines count)
 - Opponent squad hidden until match starts

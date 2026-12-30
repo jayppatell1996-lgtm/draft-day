@@ -71,7 +71,7 @@ Season-long **salary-cap head-to-head** fantasy cricket league (CricBattle-style
 ## Phase 7 — Auto-sub (`feature/07-auto-sub`) ✓
 
 - [x] If playing player doesn't feature → highest-scoring bench player who played fills in
-- [x] Applied per match at round score calculation (`lib/effectiveLineup.js`)
+- [x] Applied once per round at round score calculation (`lib/effectiveLineup.js`)
 - [x] Captain cascade when captain doesn't play (vice gets 2×)
 - [x] Unit tests (`npm run test:lineup`)
 

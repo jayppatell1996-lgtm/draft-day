@@ -126,13 +126,14 @@ export default function LeagueRules() {
         <RuleList>
           <li>Your captain scores {scoring.captainMultiplier}× points. Your vice-captain scores normal points.</li>
           <li>
-            Points are worked out one real match at a time. In a match your captain doesn&apos;t play in, your
-            vice-captain gets the {scoring.captainMultiplier}× instead if they play in it.
+            If your captain doesn&apos;t play in any real match during the round, your vice-captain gets the{' '}
+            {scoring.captainMultiplier}× instead.
           </li>
           <li>
-            If a starter doesn&apos;t play in a match, your highest-scoring bench player who did play in it
-            takes that spot automatically. Each bench player can fill one spot per match.
+            If a starter doesn&apos;t play in any real match during the round, your highest-scoring bench player
+            who did play takes that spot automatically. Each bench player can fill one spot.
           </li>
+          <li>Otherwise, bench players don&apos;t score for you.</li>
         </RuleList>
       </Section>
 
@@ -192,7 +193,7 @@ export default function LeagueRules() {
           <li>Changes are unlimited until the season schedule is out and your squad is full.</li>
           <li>
             After that you get {trades.freeTradesPerRound} free trades each round. Unused ones carry over, up to{' '}
-            {trades.maxBankedFreeTrades} saved.
+            {trades.maxBankedFreeTrades} saved. When you run out, you can&apos;t trade until the next round.
           </li>
           <li>You get {trades.playoffTradeAllowance} trades in total for the playoffs. Saved trades don&apos;t carry in.</li>
           <li>Once a real team&apos;s lock time passes, you can&apos;t trade its players in or out.</li>
