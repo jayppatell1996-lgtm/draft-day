@@ -3,7 +3,9 @@
 **App:** Draft Day (salary-cap head-to-head fantasy cricket)  
 **Version under test:** `v0.12.0-pool-stats` + admin league members + mobile UX  
 **Production URL:** https://draft-day-umber.vercel.app  
-**Last updated:** October 2026
+**Last updated:** December 2026
+
+For a friend testing as an ordinary manager, without admin or scoring, use [FRIEND_TEST_PLAN.md](FRIEND_TEST_PLAN.md) instead.
 
 Use this document to QA everything shipped so far. **Live cricket data sync (Phase 9) is not included** — scores and lock times are entered manually by an admin for testing.
 
@@ -176,8 +178,8 @@ Default rules: **120 credits · 16 players · 1 WK · 5 BAT · 5 BOWL · 1 FLEX 
 
 | Step | Action | Expected result |
 |------|--------|-----------------|
-| 1 | Pick players whose total cost exceeds 120 | **Save** blocked with clear error |
-| 2 | Budget card shows negative remaining | Red “remaining” text when over cap |
+| 1 | Pick expensive players until the budget runs low | Budget card goes down with each pick |
+| 2 | Look for a player who costs more than what's left | Shows **Over budget** and can't be picked |
 
 **Pass / Fail / Notes:** _______________
 
