@@ -17,7 +17,7 @@ Draft Day is a private fantasy cricket league where each manager:
 - Sets **captain (2×)** and **vice-captain (1×)**
 - Plays a **head-to-head round-robin** against other managers
 - Makes **transfers** between lock windows (3 free trades per round by default)
-- Competes for **standings points** (Win 2 · Draw 1 · Loss 0) and **IPL-style playoffs** (top 6)
+- Competes for **standings points** (Win 2 · Draw 1 · Loss 0) and **IPL-style playoffs** (top 4)
 
 ---
 
@@ -318,7 +318,7 @@ Default rules: **120 credits · 16 players · 1 WK · 5 BAT · 5 BOWL · 1 FLEX 
 |------|--------|-----------------|
 | 1 | After round 1 recalculated | W/D/L and points update for involved teams |
 | 2 | Win = 2 pts, Draw = 1, Loss = 0 | Correct per matchup result |
-| 3 | Top-6 line | Visible on standings when ≥ 6 teams and schedule live |
+| 3 | Top-4 line | Visible on standings when ≥ 4 teams and schedule live |
 
 **Pass / Fail / Notes:** _______________
 
@@ -547,7 +547,7 @@ Design intent (hard to eyeball without known lineups):
 
 ---
 
-## 10. Playoffs (optional — needs 6+ teams & completed regular season)
+## 10. Playoffs (optional — needs 4+ teams & completed regular season)
 
 IPL format: **Q1** (#1 vs #2) · **Eliminator** (#3 vs #4) · **Q2** · **Final**.
 
@@ -555,10 +555,10 @@ IPL format: **Q1** (#1 vs #2) · **Eliminator** (#3 vs #4) · **Q2** · **Final*
 
 | Step | Action | Expected result |
 |------|--------|-----------------|
-| 1 | ≥ 6 teams, regular season matchups completed | Admin sees **Start playoffs** on `/standings` or `/admin` |
+| 1 | ≥ 4 teams, regular season matchups completed | Admin sees **Start playoffs** on `/standings` or `/admin` |
 | 2 | Click **Start playoffs** | Success; bracket created |
 | 3 | Open `/playoffs` | Q1 and Eliminator shown with correct seeds |
-| 4 | Standings | Top-6 cut line visible before playoffs |
+| 4 | Standings | Top-4 cut line visible before playoffs |
 
 **Pass / Fail / Notes:** _______________
 

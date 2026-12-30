@@ -100,7 +100,7 @@ export default function LeagueRules() {
         <RuleList>
           <li>Build one squad for the whole season and stay under the salary cap.</li>
           <li>Each round you play one other team head to head. The higher fantasy score wins.</li>
-          <li>Every team in the season plays every other team once, then the top teams go to playoffs.</li>
+          <li>Every team in the season plays every other team once, then the top {MIN_PLAYOFF_TEAMS} go to playoffs.</li>
         </RuleList>
       </Section>
 
@@ -207,7 +207,7 @@ export default function LeagueRules() {
             Win: {STANDINGS_POINTS.win} points. Draw: {STANDINGS_POINTS.draw} point. Loss: {STANDINGS_POINTS.loss}{' '}
             points. Teams level on points are split by wins.
           </li>
-          <li>Playoffs need at least {MIN_PLAYOFF_TEAMS} teams in the season.</li>
+          <li>The top {MIN_PLAYOFF_TEAMS} teams in the standings go to the playoffs.</li>
           <li>Qualifier 1: 1st plays 2nd. The winner goes straight to the final.</li>
           <li>Eliminator: 3rd plays 4th. The loser is out.</li>
           <li>Qualifier 2: the Qualifier 1 loser plays the Eliminator winner for the other place in the final.</li>

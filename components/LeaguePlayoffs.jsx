@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { MIN_PLAYOFF_TEAMS } from '../lib/playoffs';
 import { useSession } from 'next-auth/react';
 
 function resultLabel(matchup) {
@@ -96,7 +97,7 @@ export default function LeaguePlayoffs() {
   }, []);
 
   async function startPlayoffs() {
-    if (!window.confirm('Start IPL playoffs from current top-6 standings?')) return;
+    if (!window.confirm(`Start IPL playoffs from current top-${MIN_PLAYOFF_TEAMS} standings?`)) return;
     setBusy(true);
     setError('');
     setMessage('');
@@ -134,7 +135,7 @@ export default function LeaguePlayoffs() {
           </p>
           <h1 className="mt-2 text-2xl font-semibold text-white">IPL bracket</h1>
           <p className="mt-2 text-sm text-zinc-400">
-            Top 6 from the regular season → Q1, Eliminator, Q2, Final.
+            Top {MIN_PLAYOFF_TEAMS} from the regular season → Q1, Eliminator, Q2, Final.
           </p>
         </div>
         <Link href="/standings" className="btn-ghost text-sm">
@@ -194,7 +195,7 @@ export default function LeaguePlayoffs() {
           )}
 
           <div className="surface-card mb-6 p-4">
-            <h2 className="text-sm font-semibold text-white">Seeds (top 6)</h2>
+            <h2 className="text-sm font-semibold text-white">Seeds (top {MIN_PLAYOFF_TEAMS})</h2>
             <ol className="mt-3 space-y-1 text-sm text-zinc-300">
               {bracket.seeds?.map((s) => (
                 <li key={s.teamId}>

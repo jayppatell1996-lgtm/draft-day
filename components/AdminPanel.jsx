@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
+import { MIN_PLAYOFF_TEAMS } from '../lib/playoffs';
 import { HOME_PATH } from '../lib/constants';
 import AdminScoringConfig from './AdminScoringConfig';
 import AdminLeagueSettings from './AdminLeagueSettings';
@@ -129,7 +130,7 @@ export default function AdminPanel() {
   }
 
   async function startPlayoffs() {
-    if (!window.confirm('Start IPL playoffs from current top-6 standings?')) return;
+    if (!window.confirm(`Start IPL playoffs from current top-${MIN_PLAYOFF_TEAMS} standings?`)) return;
     setBusy('playoffs');
     setError('');
     setMessage('');
@@ -340,7 +341,7 @@ export default function AdminPanel() {
       <div className="surface-card mt-6 p-4">
         <h2 className="text-sm font-semibold text-white">Playoffs</h2>
         <p className="mt-2 text-sm text-zinc-400">
-          After the regular season, top 6 seeds enter the IPL bracket (Q1, Eliminator, Q2, Final).
+          After the regular season, the top {MIN_PLAYOFF_TEAMS} seeds enter the IPL bracket (Q1, Eliminator, Q2, Final).
           Playoff rounds advance automatically when you recalculate scores.
         </p>
         {playoffStatus && (

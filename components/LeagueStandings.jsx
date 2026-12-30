@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import Link from 'next/link';
+import { MIN_PLAYOFF_TEAMS } from '../lib/playoffs';
 
 function resultLabel(matchup) {
   if (!matchup.result) return 'Scheduled';
@@ -48,7 +49,7 @@ export default function LeagueStandings() {
   }, []);
 
   async function handleStartPlayoffs() {
-    if (!window.confirm('Start IPL playoffs from current top-6 standings?')) return;
+    if (!window.confirm(`Start IPL playoffs from current top-${MIN_PLAYOFF_TEAMS} standings?`)) return;
     setPlayoffBusy(true);
     setInitMessage('');
     setError('');
@@ -99,7 +100,7 @@ export default function LeagueStandings() {
   const myTeamId = session?.user?.teamId;
   const playoffStatus = league?.playoffStatus;
   const showPlayoffLine =
-    league?.hasSchedule && standings.length >= 6 && !playoffStatus?.hasPlayoffs;
+    league?.hasSchedule && standings.length >= MIN_PLAYOFF_TEAMS && !playoffStatus?.hasPlayoffs;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
@@ -208,7 +209,7 @@ export default function LeagueStandings() {
                   key={row.teamId}
                   className={`border-b border-white/5 ${
                     row.teamId === myTeamId ? 'bg-accent-500/10' : ''
-                  } ${showPlayoffLine && index === 5 ? 'border-b-2 border-accent-500/40' : ''}`}
+                  } ${showPlayoffLine && index === MIN_PLAYOFF_TEAMS - 1 ? 'border-b-2 border-accent-500/40' : ''}`}
                 >
                   <td className="px-2 py-2 text-zinc-500 sm:px-4 sm:py-3">{index + 1}</td>
                   <td className="px-2 py-2 font-medium text-zinc-100 sm:px-4 sm:py-3">
@@ -230,7 +231,7 @@ export default function LeagueStandings() {
           <p className="px-4 py-3 text-xs text-zinc-500">
             Points: Win 2 · Draw 1 · Loss 0. Fantasy points drive H2H results (Phase 8).
             {showPlayoffLine && (
-              <span className="text-accent-400"> Top 6 qualify for IPL playoffs.</span>
+              <span className="text-accent-400"> Top {MIN_PLAYOFF_TEAMS} qualify for IPL playoffs.</span>
             )}
             {playoffStatus?.hasPlayoffs && (
               <span className="text-accent-400">

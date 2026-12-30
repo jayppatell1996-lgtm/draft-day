@@ -7,7 +7,7 @@ Canonical rules for implementation. If code disagrees with this file, fix the co
 - **2–12 fantasy teams**, head-to-head (round-robin scales with team count)
 - Group stage: each team plays every other once (e.g. 12 teams → 11 rounds, 66 fixtures)
 - Standings points: Win **2**, Draw **1**, Loss **0**
-- Top **6** advance to IPL-style playoffs:
+- Top **4** advance to IPL-style playoffs:
   1. Qualifier 1 (#1 vs #2)
   2. Eliminator (#3 vs #4)
   3. Qualifier 2 (Q1 loser vs Eliminator winner)

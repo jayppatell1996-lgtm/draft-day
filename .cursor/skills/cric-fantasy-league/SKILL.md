@@ -65,7 +65,7 @@ Summarized here; full detail in [reference.md](reference.md) and `docs/ROADMAP.m
 - **Captain / VC:** 2× / 1× (no VC bonus beyond base per CPL spec).
 - **Auto-sub:** Non-playing starter → highest-scoring bench player who played.
 - **Transfers:** Lock-to-lock; **3 free trades per H2H round**, max **10 banked**; **8** playoff trades (**0** free). Limits admin-configurable in Phase 11.
-- **League:** Round-robin scales with team count (2–12); W/D/L = 2/1/0; top 6 playoffs.
+- **League:** Round-robin scales with team count (2–12); W/D/L = 2/1/0; top 4 playoffs.
 - **Locks:** Per franchise at match start; double-headers lock independently.
 - **Admin (Phase 11):** Central `/admin` panel — league settings, trade rules, squad structure, schedule, locks, score sync, player prices, audit logs. First user = admin.
 - **v1 scope:** Single private league; no overseas limits; no real money.

@@ -31,10 +31,11 @@ async function run() {
 
   function testSeeding() {
     const seeds = seedTeamsFromStandings(standings);
-    assert.strictEqual(seeds.length, MIN_PLAYOFF_TEAMS);
+    assert.strictEqual(MIN_PLAYOFF_TEAMS, 4);
+    assert.strictEqual(seeds.length, 4);
     assert.strictEqual(seeds[0].seed, 1);
     assert.strictEqual(seeds[0].teamId, 't1');
-    assert.strictEqual(seeds[5].teamName, 'Foxtrot');
+    assert.strictEqual(seeds[3].teamName, 'Delta');
   }
 
   function testInitialPairings() {
@@ -100,8 +101,8 @@ async function run() {
 
   function testMinTeamsGuard() {
     assert.throws(
-      () => seedTeamsFromStandings(standings.slice(0, 5)),
-      /Need at least 6 teams/
+      () => seedTeamsFromStandings(standings.slice(0, 3)),
+      /Need at least 4 teams/
     );
   }
 

@@ -100,14 +100,14 @@ Phase 13 complete — build live sync last. Until then, use admin mock fixture s
 
 ## Phase 10 — Playoffs (`feature/10-playoffs`) ✓
 
-Top 6 → IPL format (`v0.9.0-playoffs`):
+Top 4 → IPL format (`v0.9.0-playoffs`):
 
 - [x] Qualifier 1 (#1 vs #2)
 - [x] Eliminator (#3 vs #4)
 - [x] Qualifier 2 (loser Q1 vs winner Eliminator)
 - [x] Final
 - [x] Bracket auto-advances when playoff round scores are recalculated
-- [x] `/playoffs` bracket UI + top-6 cut line on standings
+- [x] `/playoffs` bracket UI + top-4 cut line on standings
 - [x] Admin **Start playoffs** + migration (`npm run migrate-playoffs`)
 - [x] Unit tests (`npm run test:playoffs`)
 
