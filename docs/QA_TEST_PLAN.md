@@ -70,6 +70,7 @@ Draft Day is a private fantasy cricket league. You pick a 16-player squad under 
 
 - The list changes to match each time.
 - Each player shows a role, a team and a price.
+- Prices differ from player to player, from 4 to 12 credits. Better players should cost more.
 
 **Result:**
 
@@ -106,7 +107,8 @@ Draft Day is a private fantasy cricket league. You pick a 16-player squad under 
 
 - The Budget box goes down with each pick.
 - Once you can't afford a player, they show “Over budget” and can't be picked.
-- Prices run from 4 to 12 credits, based on past T20 results. Tell us if a price looks badly wrong for a player you know.
+- You can't fill all 16 slots with top players, so you have to mix in cheaper ones. Note whether that felt too easy, too hard or about right.
+- Starting prices come from past T20 results. Note any that look badly wrong for a player you know.
 
 **Result:**
 
@@ -124,7 +126,7 @@ Draft Day is a private fantasy cricket league. You pick a 16-player squad under 
 
 - Your picks are marked C and VC.
 - One player can't be both, so the captain mark moves off.
-- My Team shows the C and VC you saved.
+- My Team shows the C and VC you saved, your budget left, and your squad value out of 120.
 
 **Result:**
 
@@ -156,7 +158,8 @@ Draft Day is a private fantasy cricket league. You pick a 16-player squad under 
 **What should happen**
 
 - The list matches what you chose, and your own players are marked “Your squad”.
-- The player page opens. Points and match history are empty because nothing has been scored.
+- The player page opens, with one starting price under Price history. Points and match history are empty because nothing has been scored.
+- There are no green or red price arrows yet. They appear after the first round.
 
 **Result:**
 
@@ -181,13 +184,14 @@ Draft Day is a private fantasy cricket league. You pick a 16-player squad under 
 **Do this**
 
 1. Open Standings, Matchups, Playoffs and Rules.
-2. Read the Rules page as if you were new to the league.
+2. Read the Rules page as if you were new to the league, especially Player prices.
 3. Type /admin on the end of the site address.
 
 **What should happen**
 
 - Every page opens without an error. The first three say there's no schedule yet.
 - The rules make sense. Note anything you had to read twice.
+- After reading Player prices, you can explain why a price goes up or down, and what happens if your squad goes over the cap.
 - You're sent back to My Team, because this isn't an admin account.
 
 **Result:**
