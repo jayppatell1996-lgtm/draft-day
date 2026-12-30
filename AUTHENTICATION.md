@@ -9,7 +9,7 @@ Authentication uses **NextAuth.js** with a **Credentials** provider (email + pas
 1. User submits **team name** (2–30 characters, unique), **email**, and **password** (min 8 characters).
 2. `POST /api/auth/signup` creates a row in `fantasy_teams` and `league_users`.
 3. The **first registered user** is automatically assigned `is_admin = true`.
-4. Client signs in via NextAuth credentials and redirects to `/matches`.
+4. Client signs in via NextAuth credentials and redirects to `/my-team`.
 
 ## Log in
 

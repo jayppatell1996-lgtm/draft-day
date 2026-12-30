@@ -6,7 +6,7 @@ Use this to share a live URL with friends for testing. Vercel’s hobby plan is 
 
 - GitHub repo with this project pushed (`origin` remote)
 - [Supabase](https://supabase.com) project (Postgres + you already use `DATABASE_URL`)
-- Sportmonks token (optional for fixtures; squad/H2H work without it)
+- Sportmonks token (optional; only needed locally to seed players)
 
 ## 1. Push to GitHub
 
@@ -31,11 +31,6 @@ git push origin --tags
 | `DATABASE_URL` | Supabase Postgres URI — **use Session pooler on Vercel** (not direct `db.*.supabase.co`) |
 | `NEXTAUTH_SECRET` | Same as local (`openssl rand -base64 32`) |
 | `NEXTAUTH_URL` | `https://YOUR-PROJECT.vercel.app` (set after first deploy, then redeploy) |
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key |
-| `SUPABASE_URL` | Same as `NEXT_PUBLIC_SUPABASE_URL` |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service role (server only) |
-| `SPORTMONKS_API_TOKEN` | Optional — fixtures on `/matches` |
 
 5. Deploy
 

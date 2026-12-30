@@ -1,6 +1,7 @@
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
+import { HOME_PATH } from '../lib/constants';
 
 const PUBLIC_PATHS = ['/login'];
 
@@ -18,7 +19,7 @@ export default function AuthGate({ children }) {
     }
 
     if (isPublic && status === 'authenticated') {
-      router.replace('/matches');
+      router.replace(HOME_PATH);
     }
   }, [status, isPublic, router]);
 

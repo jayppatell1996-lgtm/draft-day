@@ -5,7 +5,7 @@
 - **Node.js** 18+ (LTS recommended) — `C:\Program Files\nodejs`
 - **Git** 2.40+ — `C:\Program Files\Git\cmd`
 - **Supabase** project (free tier is fine for dev)
-- **Sportmonks** API token (upstream base; CricAPI planned later)
+- **Sportmonks** API token (only for seeding players; CricAPI planned later)
 
 **Terminal note:** If `git` or `npm` is not found, open a **new** terminal tab (workspace `.vscode/settings.json` prepends Git/Node to PATH). After installing Git/Node, restart Cursor once if a new tab still fails.
 
@@ -74,8 +74,8 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 - [ ] `npm install` completes without errors
 - [ ] `npm run dev` starts on port 3000
 - [ ] Login page loads
-- [ ] Supabase env vars configured (see README)
-- [ ] Matches page loads fixtures (requires Sportmonks token)
+- [ ] `DATABASE_URL` and `NEXTAUTH_*` configured (see `.env.example`)
+- [ ] Signing in opens `/my-team`
 
 ## Branch workflow
 

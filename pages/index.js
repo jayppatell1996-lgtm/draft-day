@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
+import { HOME_PATH } from '../lib/constants';
 
 export default function Home() {
   const router = useRouter();
@@ -9,7 +10,7 @@ export default function Home() {
 
   useEffect(() => {
     if (status !== 'authenticated') return;
-    const timer = setTimeout(() => router.replace('/matches'), 1200);
+    const timer = setTimeout(() => router.replace(HOME_PATH), 1200);
     return () => clearTimeout(timer);
   }, [status, router]);
 

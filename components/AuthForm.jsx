@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/router';
 import { signIn } from 'next-auth/react';
 import { APP_NAME } from '../lib/branding';
+import { HOME_PATH } from '../lib/constants';
 import { validateEmail, validatePassword, validateTeamName } from '../lib/authValidation';
 
 export default function AuthForm() {
@@ -36,7 +37,7 @@ export default function AuthForm() {
         setAuthError('Invalid email or password');
         return;
       }
-      router.push('/matches');
+      router.push(HOME_PATH);
     } catch {
       setAuthError('Error logging in. Please try again.');
     } finally {
@@ -89,7 +90,7 @@ export default function AuthForm() {
         setMode('login');
         return;
       }
-      router.push('/matches');
+      router.push(HOME_PATH);
     } catch {
       setAuthError('Error signing up. Please try again.');
     } finally {
