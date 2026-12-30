@@ -222,5 +222,6 @@ These need a season schedule, match data or an admin account:
 
 - Points, scoring and results
 - Round matchups, playoffs and trade limits
+- Player prices going up and down, which starts after the first round
 - Player form, match history and lock countdowns
 - The admin pages

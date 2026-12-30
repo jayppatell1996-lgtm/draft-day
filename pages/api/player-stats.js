@@ -5,6 +5,7 @@ import {
   getSquadPointsSummary,
 } from '../../lib/playerStats';
 import { getPlayerWithPrice } from '../../lib/players';
+import { getPriceHistory } from '../../lib/roundPrices';
 import { attachLockInfoToPlayer, getFranchiseLockInfoMap } from '../../lib/playerPool';
 
 export default async function handler(req, res) {
@@ -29,11 +30,12 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'playerId required' });
     }
 
-    const [stats, history, priceRow, lockMap] = await Promise.all([
+    const [stats, history, priceRow, lockMap, priceHistory] = await Promise.all([
       getPlayerSeasonStats(String(playerId)),
       getPlayerMatchHistory(String(playerId)),
       getPlayerWithPrice(String(playerId)),
       getFranchiseLockInfoMap(),
+      getPriceHistory(String(playerId)),
     ]);
 
     if (!stats) {
@@ -48,6 +50,7 @@ export default async function handler(req, res) {
       stats,
       history,
       price: priceRow?.price ?? null,
+      priceHistory,
       lock: withLock.lock,
       locked: withLock.locked,
     });

@@ -20,6 +20,7 @@
     "migrate-scoring-config": "node --env-file=.env.local scripts/migrate-scoring-config.js",
     "migrate-playoffs": "node --env-file=.env.local scripts/migrate-playoffs.js",
     "migrate-trade-rules": "node --env-file=.env.local scripts/migrate-trade-rules.js",
+    "migrate-round-prices": "node --env-file=.env.local scripts/migrate-round-prices.js",
     "migrate-team-participation": "node --env-file=.env.local scripts/migrate-team-participation.js"
   },
   "dependencies": {

@@ -2,10 +2,10 @@
 const assert = require('assert');
 
 async function run() {
-  const { PRICE_RULES, oversToDecimal, priceFromResults, scoreSportmonksFixture } = await import(
+  const { PRICE_RULES, PRICE_MOVE_RULES, expectedPoints, nextPrice, oversToDecimal, priceFromResults, scoreSportmonksFixture } = await import(
     '../lib/playerPricing.js'
   );
-  const { assignPlayerToDraftSlot, validateDraftSquad } = await import('../lib/squadDraft.js');
+  const { assignPlayerToDraftSlot, draftCapError, saveOrder, validateDraftSquad } = await import('../lib/squadDraft.js');
 
   assert.strictEqual(oversToDecimal(4), 4);
   assert.strictEqual(oversToDecimal(3.3), 3.5);
@@ -48,6 +48,34 @@ async function run() {
   const slots = [{ id: 'wk', slot_type: 'WK', player_id: null, player: null }];
   const draft = assignPlayerToDraftSlot(slots, 'wk', { id: 'b', fullName: 'Bob', role: 'BOWL', price: 5 });
   assert.match(validateDraftSquad(draft, { salaryCap: 120, requiredCount: 1 }).error, /Bob can't fill the WK slot/);
+
+  // Prices after a round
+  const exp = expectedPoints(8);
+  assert.strictEqual(nextPrice(8, [exp, exp, exp]), 8);
+  assert.strictEqual(nextPrice(8, [exp + 25, exp + 25, exp + 25]), 8.5);
+  assert.strictEqual(nextPrice(8, [exp + 75]), 8.5, 'one match counts for a third');
+  assert.strictEqual(nextPrice(8, [300, 300, 300]), 8 + PRICE_MOVE_RULES.maxChange);
+  assert.strictEqual(nextPrice(3.2, [-10, -10, -10]), PRICE_MOVE_RULES.minPrice);
+  assert.strictEqual(nextPrice(14.9, [300, 300, 300]), PRICE_MOVE_RULES.maxPrice);
+
+  // A squad pushed over the cap by price rises
+  const slot = (id, price) => ({ id, slot_type: 'BENCH', player_id: `p${id}${price}`, player: { price } });
+  const over = [slot('a', 6), slot('b', 6)];
+  assert.strictEqual(draftCapError(over, over, 10), null, 'changing only the captain is fine');
+  assert.strictEqual(draftCapError(over, [slot('a', 5), slot('b', 6)], 10), null);
+  assert.match(draftCapError(over, [slot('a', 7), slot('b', 4)], 10), /over the salary cap/);
+  assert.strictEqual(draftCapError(over, [slot('a', 7), slot('b', 3)], 10), null, 'back under the cap');
+  assert.match(draftCapError([slot('a', 5), slot('b', 5)], [slot('a', 6), slot('b', 5)], 10), /exceeds/);
+  assert.deepStrictEqual(
+    saveOrder(over, [slot('a', 7), slot('b', 3)]).map((s) => s.id),
+    ['b', 'a']
+  );
+
+  const { validateSwap } = await import('../lib/squadValidation.js');
+  const swap = (price) =>
+    validateSwap({ slots: over, slotId: 'a', salaryCap: 10, player: { id: 'new', role: 'BAT', price } }).ok;
+  assert.strictEqual(swap(6), true);
+  assert.strictEqual(swap(6.1), false);
 
   console.log('All player pricing tests passed.');
 }

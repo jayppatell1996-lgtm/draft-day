@@ -156,14 +156,14 @@ Tagged `v0.12.0-pool-stats`. Tournament-aware player cards in the squad builder 
 - [x] Prices from 4 to 12 credits, set from up to 4 years of T20 results scored with this league's rules (`npm run price-players`)
 - [ ] Run it again for the real tournament's players before the season
 
-**Prices that move during the season** (needs live scores from Phase 9, or admin-entered scores)
+**Prices that move during the season**
 
-- [ ] After each round, raise or lower prices based on recent points against what the price expects
-- [ ] Limit the change per round, and keep prices between the minimum and maximum
-- [ ] Give each team a cash balance: buy and sell at today's price, so a player who rises makes you money. Today the cap check adds up current prices, so a rise would push a team over the cap
-- [ ] Show price arrows and price history on player cards and pages
-- [ ] Show the profit or loss before a sale, and total team value on My Team
-- [ ] Admin switch to pause price changes
+- [x] After each round is recalculated, everyone who played moves by up to 1 credit, based on their last 3 matches against what their price expects (3 to 15 credits)
+- [x] Recalculating the latest round replaces its price changes. Older rounds are left alone once a later round has moved prices
+- [x] Squads always count at today's prices, so rises can push a team over the cap. It keeps its squad and still scores, but each player brought in must cost no more than the one going out until it is back under
+- [x] Price arrows on player lists, price history on player pages, squad value on My Team
+- [x] Admin switch under Trade rules. Resetting the tournament restores the starting prices
+- [x] Migration (`npm run migrate-round-prices`) and unit tests (`npm run test:player-pricing`)
 
 ---
 

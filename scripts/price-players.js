@@ -45,7 +45,7 @@ async function main() {
   if (!token || !process.env.DATABASE_URL) {
     throw new Error('Set SPORTMONKS_API_TOKEN and DATABASE_URL in .env.local');
   }
-  const { PRICE_RULES, priceFromResults, scoreSportmonksFixture } = await import('../lib/playerPricing.js');
+  const { PRICE_RULES, REFRESH_BUDGETS_SQL, priceFromResults, scoreSportmonksFixture } = await import('../lib/playerPricing.js');
 
   const fixtures = (
     await Promise.all(SPORTMONKS_LEAGUES.map((id) => fetchFixtures(token, id)))
@@ -88,6 +88,14 @@ async function main() {
       console.log(`${role}: ${top.map((p) => `${p.full_name} ${p.price} (avg ${p.average})`).join(', ')}`);
     }
 
+    const { rows: started } = await pool.query(
+      'SELECT 1 FROM player_prices WHERE league_id = $1 AND round_id IS NOT NULL LIMIT 1',
+      [LEAGUE_ID]
+    );
+    if (apply && started[0]) {
+      throw new Error('The season has already moved prices. Reset the tournament before setting new starting prices.');
+    }
+
     if (!apply) {
       console.log(`Preview only: ${changed.length} prices would change. Add -- --apply to save them.`);
       return;
@@ -106,6 +114,7 @@ async function main() {
          SELECT $1::uuid, t.*, NOW() FROM UNNEST($2::uuid[], $3::numeric[]) AS t`,
         [LEAGUE_ID, ids, changed.map((p) => p.price)]
       );
+      await client.query(REFRESH_BUDGETS_SQL, [LEAGUE_ID]);
       await client.query('COMMIT');
     } catch (err) {
       await client.query('ROLLBACK');

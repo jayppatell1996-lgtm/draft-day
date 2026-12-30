@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { economyRows, formatPoints, strikeRateRows } from '../lib/rulesDisplay';
 import { MIN_PLAYOFF_TEAMS } from '../lib/playoffs';
+import { PRICE_MOVE_RULES, expectedPoints } from '../lib/playerPricing';
 import { STANDINGS_POINTS } from '../lib/roundRobin';
 
 const SLOT_LABELS = {
@@ -200,6 +201,32 @@ export default function LeagueRules() {
           <li>Your opponent&apos;s squad stays hidden until your matchup has been scored.</li>
         </RuleList>
       </Section>
+
+      {trades.priceChanges && (
+        <Section title="Player prices">
+          <RuleList>
+            <li>
+              Prices change after each round. Only players who played in that round move, by up to{' '}
+              {PRICE_MOVE_RULES.maxChange} credit.
+            </li>
+            <li>
+              A price goes up when a player&apos;s last {PRICE_MOVE_RULES.recentMatches} matches beat what their
+              price expects, and down when they fall short. A 6-credit player is expected to average about{' '}
+              {Math.round(expectedPoints(6))} points a match, and a 12-credit player about{' '}
+              {Math.round(expectedPoints(12))}.
+            </li>
+            <li>Prices stay between {PRICE_MOVE_RULES.minPrice} and {PRICE_MOVE_RULES.maxPrice} credits.</li>
+            <li>
+              Your squad always counts at today&apos;s prices, so a player who rises uses up more of your cap.
+              Trading them out frees up their new, higher price.
+            </li>
+            <li>
+              If rising prices push you over the cap, you keep your squad and still score. Until you&apos;re back
+              under, each player you bring in must cost no more than the one going out.
+            </li>
+          </RuleList>
+        </Section>
+      )}
 
       <Section title="Standings and playoffs">
         <RuleList>
